@@ -235,7 +235,7 @@ a{color:inherit;text-decoration:none}
 .history-tale{font-size:14px;line-height:1.9;color:var(--ink-2);background:var(--bg);padding:14px;border:1px solid var(--subtle-2);border-radius:4px}
 .history-tale-name{font-size:13px;color:var(--red);letter-spacing:3px;margin-bottom:6px;font-weight:500}
 
-/* 命理 / 道藏 模块 */
+/* 命理 模块 */
 .tg-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
 .tg-cell{aspect-ratio:1;border:1px solid var(--subtle-2);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:4px}
 .tg-cell.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -258,20 +258,10 @@ a{color:inherit;text-decoration:none}
 .shishen-row{font-size:13px;line-height:1.8;color:var(--ink-2);margin:4px 0}
 .shishen-row strong{color:var(--ink);margin-right:6px}
 
-.dt-tree{padding:8px 0}
-.dt-branch{margin-left:14px;padding-left:14px;border-left:2px solid var(--subtle-2);margin-bottom:10px}
-.dt-leaf{font-size:13px;line-height:1.8;color:var(--ink-2);margin:4px 0;padding:6px 10px;background:var(--bg);border-radius:4px}
-.dt-leaf strong{color:var(--ink)}
-
 .tisi-q{margin:14px 0}
 .tisi-q .q-title{font-size:14px;margin-bottom:8px;color:var(--ink)}
 .tisi-opt{display:block;width:100%;padding:10px 12px;border:1px solid var(--subtle);background:var(--card);text-align:left;font-size:13px;margin-bottom:6px;letter-spacing:1px}
 .tisi-opt.selected{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-
-.dj-quote{background:var(--card);border:1px solid var(--subtle-2);padding:14px 16px;margin-bottom:10px;border-radius:4px}
-.dj-quote-text{font-size:15px;line-height:2;letter-spacing:1px;color:var(--ink)}
-.dj-quote-source{font-size:11px;color:var(--red);letter-spacing:3px;margin-top:8px}
-.dj-quote-trans{font-size:13px;line-height:1.8;color:var(--ink-3);margin-top:8px;padding-top:8px;border-top:1px dashed var(--subtle-2)}
 
 </style>
 </head>
@@ -1805,6 +1795,7 @@ const State = {
   coins:[],
   coinHexLines:[],
   questionType:"general",  // 问事类别
+  divineQuestion:"",        // 占卦问题文本
   hexDetailTab:"main",      // 六十四卦详情tab：main/boshu/koujue
   ddjDetailTab:"main",      // 道德经详情tab：main/boshu
   miSelected:0,             // 命理 - 选中的天干索引
@@ -2614,83 +2605,6 @@ function renderMingli(){
   }));
 }
 
-/* ========= Tab 道藏 ========= */
-function renderDaozang(){
-  const view=document.getElementById('view');
-  const subs=['三洞','精气神','功法','经典','名句'];
-  let html=`<div class="subtabs">`;
-  subs.forEach((s,i)=>{html+=`<div class="subtab${State.subtab===i?' active':''}" data-i="${i}">${s}</div>`});
-  html+=`</div>`;
-
-  if(State.subtab===0){
-    html+=`<div class="view-title">三 洞 四 辅</div>`;
-    html+=`<div class="card"><div class="intro-text">道教将其经书按"三洞四辅"分类，奠定于陆修静（406-477）《三洞经书目录》。三洞为正经主体，四辅为支辅。此分类沿用至明《正统道藏》。</div></div>`;
-    html+=`<div class="card"><div class="section-label">三 洞 ｜ 主 经</div><div class="dt-tree">`;
-    SAN_DONG.forEach(d=>{
-      html+=`<div class="dt-leaf"><strong>${d.name}</strong>（${d.sub}）<br><span style="color:var(--ink-3);font-size:12px">${escHTML(d.desc)}</span><br><span style="color:var(--red);font-size:11px;letter-spacing:2px">代表：${escHTML(d.rep)}</span></div>`;
-    });
-    html+=`</div></div>`;
-    html+=`<div class="card"><div class="section-label">四 辅 ｜ 支 经</div><div class="dt-tree">`;
-    SI_FU.forEach(d=>{
-      html+=`<div class="dt-leaf"><strong>${d.name}</strong><br><span style="color:var(--ink-3);font-size:12px">${escHTML(d.desc)}</span></div>`;
-    });
-    html+=`</div></div>`;
-  }else if(State.subtab===1){
-    html+=`<div class="view-title">精 · 气 · 神</div>`;
-    html+=`<div class="card"><div class="intro-text">"精气神"为内丹三宝。三者之关系：精为基、气为运、神为主。修道之法，无非炼此三者，使其逆化归元。</div></div>`;
-    NEIDAN.trio.forEach((t,i)=>{
-      html+=`<div class="card">
-        <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px">
-          <div style="width:36px;height:36px;background:var(--ink);color:var(--bg);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:500">${t.name}</div>
-          <div style="font-size:16px;font-weight:500">${t.name}</div>
-        </div>
-        <div style="font-size:14px;line-height:2;color:var(--ink-2)">${escHTML(t.desc)}</div>
-        <div class="duan-card" style="margin-top:12px"><div class="duan-title">修 法 提 要</div><div>${escHTML(t.exer)}</div></div>
-      </div>`;
-    });
-    html+=`<div class="card"><div class="section-label">炼 化 三 关</div><div class="dt-tree">`;
-    NEIDAN.process.forEach(p=>{
-      html+=`<div class="dt-leaf"><strong>${p.name}</strong>　${escHTML(p.desc)}</div>`;
-    });
-    html+=`</div></div>`;
-    html+=`<div class="card"><div class="section-label">南 北 二 宗</div>`;
-    NEIDAN.schools.forEach(s=>{
-      html+=`<div class="duan-card"><div class="duan-title">${s.name}　${s.founder}</div><div>${escHTML(s.core)}</div></div>`;
-    });
-    html+=`</div>`;
-  }else if(State.subtab===2){
-    html+=`<div class="view-title">修 炼 功 法</div>`;
-    GONGFA.forEach(g=>{
-      html+=`<div class="card">
-        <div style="font-size:18px;font-weight:500;letter-spacing:3px;margin-bottom:8px">${g.name}</div>
-        <div style="font-size:14px;line-height:2;color:var(--ink-2)">${escHTML(g.desc)}</div>
-        <div class="kj-card" style="margin-top:12px"><div class="kj-text" style="font-size:14px;letter-spacing:1px;line-height:1.9">${escHTML(g.dian)}</div></div>
-      </div>`;
-    });
-  }else if(State.subtab===3){
-    html+=`<div class="view-title">道 藏 经 典 导 读</div>`;
-    DAOZANG_CLASSICS.forEach(c=>{
-      html+=`<div class="card">
-        <div style="font-size:18px;font-weight:500;letter-spacing:2px">${c.name}</div>
-        <div style="font-size:11px;color:var(--red);letter-spacing:2px;margin-top:4px">${c.dynasty} · ${escHTML(c.author)}</div>
-        <div style="font-size:14px;line-height:2;color:var(--ink-2);margin-top:12px">${escHTML(c.intro)}</div>
-      </div>`;
-    });
-  }else{
-    html+=`<div class="view-title">丹 经 名 句</div>`;
-    html+=`<div style="font-size:13px;line-height:1.9;color:var(--ink-3);margin-bottom:14px">道家修真之经典语句，集老庄、丹经、心学要义。</div>`;
-    DAN_QUOTES.forEach(q=>{
-      html+=`<div class="dj-quote">
-        <div class="dj-quote-text">${escHTML(q.text)}</div>
-        <div class="dj-quote-source">— ${escHTML(q.src)}</div>
-        <div class="dj-quote-trans">${escHTML(q.trans)}</div>
-      </div>`;
-    });
-  }
-  view.innerHTML=html;
-  view.querySelectorAll('.subtab').forEach(t=>t.addEventListener('click',()=>{State.subtab=parseInt(t.dataset.i);render()}));
-}
-
 /* ========= Tab 4 五行 ========= */
 function renderWX(){
   const view=document.getElementById('view');
@@ -2837,11 +2751,20 @@ function renderDivine(){
     {k:'health',l:'健康'},
     {k:'travel',l:'出行'}
   ];
+  const questionText = State.divineQuestion || '';
+  const qInputHTML = `
+    <div style="margin-bottom:16px">
+      <div style="font-size:11px;letter-spacing:4px;color:var(--ink-3);margin-bottom:8px">心 中 所 问</div>
+      <input type="text" id="question-input" value="${escHTML(questionText)}"
+        placeholder="请写下您的问题，如：这次投资是否可行？"
+        style="width:100%;padding:12px 14px;border:1px solid var(--subtle);background:var(--card);font-family:inherit;font-size:14px;color:var(--ink);box-sizing:border-box;outline:none;-webkit-appearance:none">
+    </div>`;
+
   let qcatHTML=`<div style="font-size:11px;letter-spacing:4px;color:var(--ink-3);margin-bottom:8px">问 事 类 别</div><div class="qcat-row">`;
   qcats.forEach(c=>{qcatHTML+=`<button class="qcat-btn${State.questionType===c.k?' active':''}" data-q="${c.k}">${c.l}</button>`});
   qcatHTML+=`</div>`;
 
-  let html=qcatHTML+`<div class="divine-tabs">`;
+  let html=qInputHTML+qcatHTML+`<div class="divine-tabs">`;
   const methods=[{k:'coin',l:'铜钱'},{k:'num',l:'数字'},{k:'time',l:'时间'}];
   methods.forEach(m=>{html+=`<div class="divine-tab${State.divineMethod===m.k?' active':''}" data-m="${m.k}">${m.l}</div>`});
   html+=`</div>`;
@@ -2896,14 +2819,32 @@ function renderCoinUI(){
 }
 
 function renderNumUI(){
-  return `<div class="num-tip">心中所问，随意写下三个数字（1-999）</div>
-  <div class="num-row">
-    <input type="number" min="1" max="999" class="num-input" id="num1" placeholder="数一">
-    <input type="number" min="1" max="999" class="num-input" id="num2" placeholder="数二">
-    <input type="number" min="1" max="999" class="num-input" id="num3" placeholder="数三">
+  return `
+  <div class="num-tip" style="margin-bottom:20px;text-align:left;line-height:1.9">默念心中所问，随意写下三个数字（1以上均可）<br><span style="color:var(--red);font-size:11px">· 先填最底下的下卦数，再填上卦数，最后填动爻数</span></div>
+  <div style="display:flex;flex-direction:column;gap:0;border:1px solid var(--subtle-2)">
+    <div style="display:flex;align-items:center;border-bottom:1px solid var(--subtle-2)">
+      <div style="width:60px;padding:12px 14px;font-size:12px;letter-spacing:2px;color:var(--ink-3);border-right:1px solid var(--subtle-2);text-align:center;flex-shrink:0">动 爻</div>
+      <input type="number" min="1" max="9999" id="num3" placeholder="数三"
+        style="flex:1;padding:12px 14px;border:none;background:var(--card);font-family:inherit;font-size:18px;text-align:center;outline:none;-webkit-appearance:none;width:100%">
+    </div>
+    <div style="display:flex;align-items:center;border-bottom:1px solid var(--subtle-2)">
+      <div style="width:60px;padding:12px 14px;font-size:12px;letter-spacing:2px;color:var(--ink-3);border-right:1px solid var(--subtle-2);text-align:center;flex-shrink:0">上 卦</div>
+      <input type="number" min="1" max="9999" id="num2" placeholder="数二"
+        style="flex:1;padding:12px 14px;border:none;background:var(--card);font-family:inherit;font-size:18px;text-align:center;outline:none;-webkit-appearance:none;width:100%">
+    </div>
+    <div style="display:flex;align-items:center;">
+      <div style="width:60px;padding:12px 14px;font-size:12px;letter-spacing:2px;color:var(--ink-3);border-right:1px solid var(--subtle-2);text-align:center;flex-shrink:0">下 卦</div>
+      <input type="number" min="1" max="9999" id="num1" placeholder="数一"
+        style="flex:1;padding:12px 14px;border:none;background:var(--card);font-family:inherit;font-size:18px;text-align:center;outline:none;-webkit-appearance:none;width:100%">
+    </div>
   </div>
-  <button class="divine-btn" id="num-btn">起 卦</button>
-  <div style="margin-top:24px;font-size:13px;color:var(--ink-3);line-height:1.9;text-align:center">梅花心易数字法<br>上卦=（数一+数二）÷8 余<br>下卦=（数一+数二+数三）÷8 余<br>动爻=（数一+数二+数三）÷6 余</div>`;
+  <button class="divine-btn" id="num-btn" style="margin-top:16px">起 卦</button>
+  <div style="margin-top:20px;font-size:12px;color:var(--ink-3);line-height:2;padding:14px;background:#faf7f0;border-radius:4px">
+    <strong style="letter-spacing:2px">数字起卦原理</strong><br>
+    上卦 = 数二 ÷ 8 余数（余0取8卦坤）<br>
+    下卦 = 数一 ÷ 8 余数（余0取8卦坤）<br>
+    动爻 = 数三 ÷ 6 余数（余0取6爻上爻）
+  </div>`;
 }
 
 function renderTimeUI(){
@@ -2920,6 +2861,8 @@ function renderTimeUI(){
 }
 
 function bindDivineHandlers(){
+  const qi=document.getElementById('question-input');
+  if(qi)qi.addEventListener('input',()=>{State.divineQuestion=qi.value});
   const sb=document.getElementById('shake-btn');
   if(sb)sb.addEventListener('click',shakeCoins);
   const rb=document.getElementById('result-btn');
@@ -3062,6 +3005,52 @@ function doTimeDivine(){
   render();window.scrollTo(0,0);
 }
 
+/* 傅佩荣风格解读 — 根据问事类型与卦象生成 */
+function getFuPeiRongInterpretation(hex,movingLine,questionType,questionText){
+  const qtypeLabel={
+    career:'事业',wealth:'财运',love:'感情',health:'健康',travel:'出行',general:'您所问之事'
+  }[questionType]||'您所问之事';
+
+  const hexCore=hex.interp&&hex.interp.general?hex.interp.general:hex.meaning;
+  const hexAdvice=hex.interp&&hex.interp[questionType]?hex.interp[questionType]:(hex.interp&&hex.interp.career?hex.interp.career:'');
+
+  let intro='';
+  if(questionText&&questionText.trim()){
+    intro=`<div style="font-size:13px;color:var(--ink-3);border-left:2px solid var(--subtle);padding-left:12px;margin-bottom:16px;font-style:italic">「${escHTML(questionText.trim())}」</div>`;
+  }
+
+  const section1=`<div class="duan-card">
+    <div class="duan-title">卦 象 总 论</div>
+    <div style="line-height:2;font-size:14px">${escHTML(hexCore)}</div>
+    ${hexAdvice?`<div style="margin-top:10px;line-height:2;font-size:14px;color:var(--ink-2)">${escHTML(hexAdvice)}</div>`:''}
+  </div>`;
+
+  const yaoObj=(movingLine>0&&hex.yao&&hex.yao[movingLine-1])?hex.yao[movingLine-1]:null;
+  const section2=yaoObj?`<div class="duan-card">
+    <div class="duan-title">动 爻 指 引 · ${escHTML(yaoObj.pos)}</div>
+    <div style="font-size:15px;font-weight:500;margin-bottom:8px;color:var(--ink)">${escHTML(yaoObj.ci)}</div>
+    <div style="line-height:2;font-size:14px">${escHTML(yaoObj.note||yaoObj.xiang||'')}</div>
+    <div style="margin-top:10px;font-size:13px;color:var(--ink-2);line-height:1.9">这一爻动，提示您：事物正处于第${movingLine}个阶段的转变之中。</div>
+  </div>`:'';
+
+  const qtypeAdvice={
+    career:`从卦象来看，此卦于${qtypeLabel}而言：`,
+    wealth:`就${qtypeLabel}来说，此卦给出的提示是：`,
+    love:`在${qtypeLabel}方面，此卦的指引是：`,
+    health:`关于${qtypeLabel}，此卦的启示是：`,
+    travel:`关于${qtypeLabel}，此卦建议：`,
+    general:`对于您所问之事，此卦的整体提示是：`
+  }[questionType]||`对于您所问之事，此卦的整体提示是：`;
+
+  const section3=`<div class="duan-card">
+    <div class="duan-title">傅 式 · 人 生 指 引</div>
+    <div style="font-size:13px;color:var(--ink-3);margin-bottom:8px">${qtypeAdvice}</div>
+    <div style="line-height:2;font-size:14px">卦名「${escHTML(hex.name)}」，取${escHTML(hex.meaning)}之象。${escHTML(hex.usage||'')}</div>
+  </div>`;
+
+  return intro+section1+section2+section3;
+}
+
 function renderResult(){
   const r=State.divineResult;
   const h=HEXAGRAMS.find(x=>x.id===r.hexagramId);
@@ -3147,6 +3136,14 @@ function renderResult(){
     </div>`;
   }
 
+  // 傅佩荣风格解读
+  const movingLineNum=(r.dynamicAll&&r.dynamicAll.length===1)?(r.dynamicAll[0]+1):0;
+  const fuHTML=`
+    <div class="section">
+      <div class="section-label">傅 式 解 读</div>
+      ${getFuPeiRongInterpretation(h,movingLineNum,qtype,State.divineQuestion)}
+    </div>`;
+
   view.innerHTML=`
     <button class="detail-back" id="back-btn">← 重 新 起 卦</button>
     <div style="text-align:center;font-size:11px;color:var(--ink-3);letter-spacing:3px;margin-bottom:8px">${methodLabel} · 起 卦 之 象</div>
@@ -3156,8 +3153,10 @@ function renderResult(){
       <div class="hex-name-no">第${chNum(h.id)}卦 · ${h.alias}</div>
     </div>
 
+    ${fuHTML}
+
     <div class="section">
-      <div class="section-label">六 爻 火 珠 林</div>
+      <div class="section-label">六 爻 详 解</div>
       ${liuyaoTableHTML}
     </div>
 
@@ -3289,7 +3288,6 @@ function render(){
   if(State.tab==='yi')return renderYi();
   if(State.tab==='wx')return renderWX();
   if(State.tab==='mingli')return renderMingli();
-  if(State.tab==='daozang')return renderDaozang();
   if(State.tab==='divine')return renderDivine();
 }
 
@@ -3300,7 +3298,6 @@ const ICONS = {
   yi:'<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="11" x2="9" y2="11"/><line x1="15" y1="11" x2="20" y2="11"/><line x1="4" y1="16" x2="20" y2="16"/></svg>',
   wx:'<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><polygon points="12,3 21,9.5 17.5,20 6.5,20 3,9.5"/></svg>',
   mingli:'<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>',
-  daozang:'<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 4h14v3H5zm0 6h14v3H5zm0 6h14v3H5z"/><circle cx="9" cy="5.5" r="0.8" fill="currentColor"/><circle cx="9" cy="11.5" r="0.8" fill="currentColor"/><circle cx="9" cy="17.5" r="0.8" fill="currentColor"/></svg>',
   divine:'<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/></svg>'
 };
 
@@ -3320,7 +3317,6 @@ function initNav(){
     {key:"yi",label:"易学",icon:ICONS.yi},
     {key:"wx",label:"五行",icon:ICONS.wx},
     {key:"mingli",label:"命理",icon:ICONS.mingli},
-    {key:"daozang",label:"道藏",icon:ICONS.daozang},
     {key:"divine",label:"占卦",icon:ICONS.divine}
   ];
   nav.innerHTML=tabs.map(t=>`<button class="nav-item${State.tab===t.key?' active':''}" data-tab="${t.key}">${t.icon}<span class="nav-label">${t.label}</span></button>`).join('');
