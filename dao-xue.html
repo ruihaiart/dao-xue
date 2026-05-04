@@ -165,8 +165,8 @@ a{color:inherit;text-decoration:none}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;height:64px;background:var(--bg);border-top:1px solid var(--subtle-2);display:flex;z-index:100}
 .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink-3);gap:4px}
 .nav-item.active{color:var(--ink)}
-.nav-icon{width:22px;height:22px;display:block}
-.nav-label{font-size:10px;letter-spacing:2px}
+.nav-icon{width:20px;height:20px;display:block}
+.nav-label{font-size:10px;letter-spacing:0}
 
 .btn-row{display:flex;gap:8px;margin-top:12px}
 .btn-mini{flex:1;padding:10px;border:1px solid var(--subtle);font-size:12px;letter-spacing:2px;background:var(--bg)}
@@ -190,6 +190,82 @@ a{color:inherit;text-decoration:none}
   .bagua-wrap{width:260px;height:260px}
   .wuxing-wrap{width:280px;height:280px}
 }
+
+/* 六爻 火珠林 完整展示表格 */
+.liuyao-table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12px}
+.liuyao-table th,.liuyao-table td{border:1px solid var(--subtle-2);padding:6px 4px;text-align:center;letter-spacing:0}
+.liuyao-table th{background:var(--subtle-2);font-weight:500;font-size:11px;color:var(--ink-2)}
+.liuyao-table td.dyn{background:rgba(139,0,0,0.08);color:var(--red);font-weight:500}
+.liuyao-table td.shi{font-weight:600}
+.liuyao-table td.ying{font-weight:600;color:var(--ink-2)}
+.liuyao-marker{display:inline-block;width:14px;height:14px;line-height:13px;text-align:center;font-size:10px;color:#fff;background:var(--ink);border-radius:2px;margin-left:2px}
+.liuyao-marker.ying{background:var(--ink-3)}
+
+.qcat-row{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.qcat-btn{flex:1;min-width:60px;padding:10px 4px;border:1px solid var(--subtle);background:var(--card);font-size:13px;letter-spacing:2px;color:var(--ink-2)}
+.qcat-btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.duan-card{background:#faf7f0;border:1px solid var(--subtle-2);padding:14px 16px;border-radius:6px;margin:12px 0;font-size:13px;line-height:1.9}
+.duan-card .duan-title{font-size:11px;letter-spacing:4px;color:var(--ink-3);margin-bottom:6px}
+
+/* 帛书/口诀 标签切换 */
+.detail-tabs{display:flex;border-bottom:1px solid var(--subtle-2);margin:0 -20px 16px;padding:0 20px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.detail-tab{padding:10px 12px;font-size:13px;color:var(--ink-3);letter-spacing:2px;position:relative;flex-shrink:0;cursor:pointer}
+.detail-tab.active{color:var(--ink)}
+.detail-tab.active::after{content:"";position:absolute;bottom:-1px;left:12px;right:12px;height:2px;background:var(--ink)}
+
+.boshu-card{background:var(--card);border:1px solid var(--subtle-2);padding:16px;margin-bottom:14px}
+.boshu-row{display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid var(--subtle-2)}
+.boshu-row:last-child{border-bottom:none}
+.boshu-name-row{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--subtle-2)}
+.boshu-name-big{font-size:32px;letter-spacing:8px;font-weight:500}
+.boshu-vs{font-size:12px;color:var(--ink-3);letter-spacing:2px}
+
+.kj-card{background:#faf7f0;border-left:3px solid var(--red);padding:14px 16px;margin:10px 0}
+.kj-text{font-size:18px;letter-spacing:3px;font-weight:500;color:var(--ink)}
+.kj-meta{font-size:12px;color:var(--ink-3);margin-top:6px;letter-spacing:2px}
+
+.history-tale{font-size:14px;line-height:1.9;color:var(--ink-2);background:var(--bg);padding:14px;border:1px solid var(--subtle-2);border-radius:4px}
+.history-tale-name{font-size:13px;color:var(--red);letter-spacing:3px;margin-bottom:6px;font-weight:500}
+
+/* 命理 / 道藏 模块 */
+.tg-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
+.tg-cell{aspect-ratio:1;border:1px solid var(--subtle-2);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:4px}
+.tg-cell.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tg-cell-name{font-size:22px;font-weight:500;letter-spacing:0}
+.tg-cell-wx{font-size:10px;margin-top:3px;letter-spacing:1px;opacity:0.7}
+
+.ws-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}
+.ws-table th,.ws-table td{border:1px solid var(--subtle-2);padding:8px 4px;text-align:center}
+.ws-table th{background:var(--subtle-2);font-weight:500}
+.ws-cell{font-weight:500;letter-spacing:1px}
+.ws-wang{background:#8B0000;color:#fff}
+.ws-xiang{background:#D4761A;color:#fff}
+.ws-xiu{background:#9E9387;color:#fff}
+.ws-qiu{background:#C8BFA8;color:#1A1A1A}
+.ws-si{background:#E5DDC9;color:#6B6B6B}
+
+.shishen-card{background:var(--card);border:1px solid var(--subtle-2);padding:14px 16px;margin-bottom:10px}
+.shishen-name{font-size:18px;font-weight:500;letter-spacing:3px;margin-bottom:6px}
+.shishen-rel{font-size:12px;color:var(--red);letter-spacing:2px;margin-bottom:8px}
+.shishen-row{font-size:13px;line-height:1.8;color:var(--ink-2);margin:4px 0}
+.shishen-row strong{color:var(--ink);margin-right:6px}
+
+.dt-tree{padding:8px 0}
+.dt-branch{margin-left:14px;padding-left:14px;border-left:2px solid var(--subtle-2);margin-bottom:10px}
+.dt-leaf{font-size:13px;line-height:1.8;color:var(--ink-2);margin:4px 0;padding:6px 10px;background:var(--bg);border-radius:4px}
+.dt-leaf strong{color:var(--ink)}
+
+.tisi-q{margin:14px 0}
+.tisi-q .q-title{font-size:14px;margin-bottom:8px;color:var(--ink)}
+.tisi-opt{display:block;width:100%;padding:10px 12px;border:1px solid var(--subtle);background:var(--card);text-align:left;font-size:13px;margin-bottom:6px;letter-spacing:1px}
+.tisi-opt.selected{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.dj-quote{background:var(--card);border:1px solid var(--subtle-2);padding:14px 16px;margin-bottom:10px;border-radius:4px}
+.dj-quote-text{font-size:15px;line-height:2;letter-spacing:1px;color:var(--ink)}
+.dj-quote-source{font-size:11px;color:var(--red);letter-spacing:3px;margin-top:8px}
+.dj-quote-trans{font-size:13px;line-height:1.8;color:var(--ink-3);margin-top:8px;padding-top:8px;border-top:1px dashed var(--subtle-2)}
+
 </style>
 </head>
 <body>
@@ -1262,6 +1338,430 @@ interp:{general:"未济是\"还没有完成\"。这是周易的最后一卦，�
 ];
 
 /* =========================================
+ * 八宫卦体系（京氏易传）
+ * 顺序：本宫(纯)、一世、二世、三世、四世、五世、游魂、归魂
+ * 世爻位置：0=本宫(上爻) 1=初爻 2=二爻 3=三爻 4=四爻 5=五爻 6=游魂(四爻) 7=归魂(三爻)
+ * 应爻 = 世爻 ± 3（隔三位）
+ * ========================================= */
+const BAGUA_PALACE = {
+  乾:{wx:"金",hexes:[1,44,33,12,20,23,35,14]},
+  坤:{wx:"土",hexes:[2,24,19,11,34,43,5,8]},
+  震:{wx:"木",hexes:[51,16,40,32,46,48,28,17]},
+  巽:{wx:"木",hexes:[57,9,37,42,25,21,27,18]},
+  坎:{wx:"水",hexes:[29,60,3,63,49,55,36,7]},
+  离:{wx:"火",hexes:[30,56,50,64,4,59,6,13]},
+  艮:{wx:"土",hexes:[52,22,26,41,38,10,61,53]},
+  兑:{wx:"金",hexes:[58,47,45,31,39,15,62,54]}
+};
+
+/* 各位次世爻在六爻中的索引（0=初爻 ... 5=上爻） */
+const SHI_YAO_IDX = {0:5,1:0,2:1,3:2,4:3,5:4,6:3,7:2};
+const POSITION_NAMES = {0:"八纯",1:"一世",2:"二世",3:"三世",4:"四世",5:"五世",6:"游魂",7:"归魂"};
+
+/* =========================================
+ * 纳甲表（京氏纳甲法）
+ * 每卦六爻天干地支（自下而上：初爻→上爻）
+ * ========================================= */
+const NAJIA_TABLE = {
+  乾:["甲子","甲寅","甲辰","壬午","壬申","壬戌"],
+  坤:["乙未","乙巳","乙卯","癸丑","癸亥","癸酉"],
+  震:["庚子","庚寅","庚辰","庚午","庚申","庚戌"],
+  巽:["辛丑","辛亥","辛酉","辛未","辛巳","辛卯"],
+  坎:["戊寅","戊辰","戊午","戊申","戊戌","戊子"],
+  离:["己卯","己丑","己亥","己酉","己未","己巳"],
+  艮:["丙辰","丙午","丙申","丙戌","丙子","丙寅"],
+  兑:["丁巳","丁卯","丁丑","丁亥","丁酉","丁未"]
+};
+
+/* 地支五行对照 */
+const DIZHI_WX = {子:"水",丑:"土",寅:"木",卯:"木",辰:"土",巳:"火",午:"火",未:"土",申:"金",酉:"金",戌:"土",亥:"水"};
+const TIANGAN_WX = {甲:"木",乙:"木",丙:"火",丁:"火",戊:"土",己:"土",庚:"金",辛:"金",壬:"水",癸:"水"};
+const TIANGAN_YIN_YANG = {甲:"阳",乙:"阴",丙:"阳",丁:"阴",戊:"阳",己:"阴",庚:"阳",辛:"阴",壬:"阳",癸:"阴"};
+
+/* =========================================
+ * 六神配置（按日干起初爻，顺序固定向上）
+ * ========================================= */
+const LIUSHEN_ORDER = ["青龙","朱雀","勾陈","腾蛇","白虎","玄武"];
+const LIUSHEN_RULE = {
+  甲:0,乙:0,丙:1,丁:1,戊:2,己:3,庚:4,辛:4,壬:5,癸:5
+};
+const LIUSHEN_INFO = {
+  青龙:{wx:"木",mean:"喜庆 财帛 善事"},
+  朱雀:{wx:"火",mean:"口舌 文书 消息"},
+  勾陈:{wx:"土",mean:"田土 迟滞 拖累"},
+  腾蛇:{wx:"火",mean:"虚惊 怪异 心慌"},
+  白虎:{wx:"金",mean:"刀伤 血光 凶煞"},
+  玄武:{wx:"水",mean:"盗贼 暗昧 私情"}
+};
+
+/* =========================================
+ * 六亲推算规则（以本宫五行为基准）
+ * ========================================= */
+const WUXING_GEN = {木:"火",火:"土",土:"金",金:"水",水:"木"}; // 我生
+const WUXING_KE = {木:"土",土:"水",水:"火",火:"金",金:"木"};   // 我克
+function getLiuqin(palaceWx, yaoWx){
+  if(palaceWx===yaoWx) return "兄弟";
+  if(WUXING_GEN[yaoWx]===palaceWx) return "父母";  // 生我者
+  if(WUXING_GEN[palaceWx]===yaoWx) return "子孙";  // 我生者
+  if(WUXING_KE[yaoWx]===palaceWx) return "官鬼";    // 克我者
+  if(WUXING_KE[palaceWx]===yaoWx) return "妻财";    // 我克者
+  return "—";
+}
+
+/* =========================================
+ * 旺衰规则（按月份所属季节判断爻五行旺衰）
+ * 春(寅卯月)/夏(巳午月)/秋(申酉月)/冬(亥子月)/长夏(辰戌丑未月)
+ * ========================================= */
+function seasonOfMonth(monthZhi){
+  if("寅卯".includes(monthZhi))return "春";
+  if("巳午".includes(monthZhi))return "夏";
+  if("申酉".includes(monthZhi))return "秋";
+  if("亥子".includes(monthZhi))return "冬";
+  return "长夏"; // 辰戌丑未
+}
+const WS_TABLE = {
+  春:{木:"旺",火:"相",水:"休",金:"囚",土:"死"},
+  夏:{火:"旺",土:"相",木:"休",水:"囚",金:"死"},
+  秋:{金:"旺",水:"相",土:"休",火:"囚",木:"死"},
+  冬:{水:"旺",木:"相",金:"休",土:"囚",火:"死"},
+  长夏:{土:"旺",金:"相",火:"休",木:"囚",水:"死"}
+};
+function isWangXiang(wx, monthZhi){
+  return WS_TABLE[seasonOfMonth(monthZhi)][wx];
+}
+
+/* 用神查询表（按问事类型） */
+const YONGSHEN_MAP = {
+  career:{primary:"官鬼",secondary:"父母",label:"事业"},
+  wealth:{primary:"妻财",secondary:"子孙",label:"财运"},
+  love:{primary:"妻财",secondary:"官鬼",label:"感情"},
+  health:{primary:"官鬼",secondary:"子孙",label:"健康"},
+  travel:{primary:"父母",secondary:"妻财",label:"出行"},
+  general:{primary:"世爻",secondary:"应爻",label:"通用"}
+};
+const YONGSHEN_NOTE = {
+  career:"求官、谋职以官鬼为用神（官鬼旺相则事业有成）；父母为辅（文书印信）。",
+  wealth:"求财以妻财为用神（妻财旺相则财源旺），子孙为财之源（生财者）。",
+  love:"男占女以妻财为用神，女占男以官鬼为用神。世应相生为佳。",
+  health:"占病以官鬼为病灶，子孙为药神。子孙旺则可解，官鬼空亡则病退。",
+  travel:"出行以父母为用神（车马舟桥），妻财次之（路费）。世动则身动。",
+  general:"通用占断以世爻为我、应爻为他人或事态。世应相生则事谐。"
+};
+
+/* =========================================
+ * 帛书周易卦名异文（按通行本卦id索引）
+ * ========================================= */
+const BOSHU_HEX = {
+  1:{name:"键",note:"\"键\"本义为锁键，比\"乾\"更具体直观，强调闭合关键之义。",yao:[
+    {pos:"初九",b:"浸龙勿用",t:"潜龙勿用",note:"浸=寝=卧伏，强调静伏不出。"},
+    {pos:"九三",b:"君子终日键键，夕泥若",t:"君子终日乾乾，夕惕若",note:"键键=自强不息；泥=惕，谨慎之意。"},
+    {pos:"九四",b:"或翯在渊",t:"或跃在渊",note:"翯=鱼跃水之态，更具象。"},
+    {pos:"上九",b:"抗龙有悔",t:"亢龙有悔",note:"抗=对抗，比\"亢进\"更强调对立。"},
+    {pos:"用九",b:"迵九：见群龙无首",t:"用九：见群龙无首",note:"迵=阳变阴，强调爻之变化。"}
+  ]},
+  2:{name:"川",note:"\"川\"表地道流行，水土皆顺，比\"坤\"更显流动承载之意。",yao:[
+    {pos:"初六",b:"礼霜，坚冰至",t:"履霜，坚冰至",note:"礼=履，循礼而行。"},
+    {pos:"六五",b:"黄常，元吉",t:"黄裳，元吉",note:"常=裳，居中之服。"}
+  ]},
+  3:{name:"屯",note:"通行本与帛书卦名相同，皆作\"屯\"。屯者，物之始生，难也。"},
+  4:{name:"蒙",note:"卦名相同。帛书爻辞与通行本接近。"},
+  5:{name:"襦",note:"\"襦\"为短衣，与\"需\"通假，需以待时。"},
+  6:{name:"讼",note:"卦名相同。"},
+  7:{name:"师",note:"卦名相同，皆指军旅。"},
+  8:{name:"比",note:"卦名相同，亲比之意。"},
+  9:{name:"少蓄",note:"\"少\"通\"小\"，蓄通\"畜\"，谓小有积蓄。"},
+  10:{name:"礼",note:"\"礼\"与\"履\"通假，履行礼制。比通行本更见儒家色彩。"},
+  11:{name:"柰",note:"\"柰\"通\"泰\"，安泰通达之义。"},
+  12:{name:"妇",note:"\"妇\"通\"否\"，闭塞不通。"},
+  13:{name:"同人",note:"卦名相同。"},
+  14:{name:"大有",note:"卦名相同。"},
+  15:{name:"嗛",note:"\"嗛\"通\"谦\"，含口含心，谦让之至。"},
+  16:{name:"余",note:"\"余\"通\"豫\"，从容预备之义。"},
+  17:{name:"隋",note:"\"隋\"通\"随\"，随顺时变。"},
+  18:{name:"箇",note:"\"箇\"通\"蛊\"，蛊为积弊。"},
+  19:{name:"林",note:"\"林\"通\"临\"，临察上下。"},
+  20:{name:"观",note:"卦名相同。"},
+  21:{name:"筮嗑",note:"\"筮\"通\"噬\"，咬合断决。"},
+  22:{name:"蘩",note:"\"蘩\"通\"贲\"，文饰华美。"},
+  23:{name:"剥",note:"卦名相同。"},
+  24:{name:"复",note:"卦名相同。"},
+  25:{name:"无孟",note:"\"孟\"通\"妄\"，无妄即无虚妄。"},
+  26:{name:"泰蓄",note:"\"泰\"通\"大\"，蓄通\"畜\"，大有所畜。"},
+  27:{name:"颐",note:"卦名相同，养也。"},
+  28:{name:"泰过",note:"\"泰\"通\"大\"，大有所过。"},
+  29:{name:"习赣",note:"\"赣\"通\"坎\"，\"习\"表重叠。习赣即重坎，水之复险。"},
+  30:{name:"罗",note:"\"罗\"表网罗、附丽，与\"离\"义通。"},
+  31:{name:"钦",note:"\"钦\"通\"咸\"，感应。"},
+  32:{name:"恒",note:"卦名相同，恒久。"},
+  33:{name:"掾",note:"\"掾\"通\"遯\"，引退避世。"},
+  34:{name:"泰壮",note:"\"泰\"通\"大\"，大壮。"},
+  35:{name:"溍",note:"\"溍\"通\"晋\"，进也。"},
+  36:{name:"明夷",note:"卦名相同。"},
+  37:{name:"家人",note:"卦名相同。"},
+  38:{name:"乖",note:"\"乖\"通\"睽\"，乖违对立。"},
+  39:{name:"蹇",note:"卦名相同。"},
+  40:{name:"解",note:"卦名相同。"},
+  41:{name:"损",note:"卦名相同。"},
+  42:{name:"益",note:"卦名相同。"},
+  43:{name:"夬",note:"卦名相同。"},
+  44:{name:"狗",note:"\"狗\"通\"姤\"，遇也。"},
+  45:{name:"卒",note:"\"卒\"通\"萃\"，聚集。"},
+  46:{name:"登",note:"\"登\"通\"升\"，上升。"},
+  47:{name:"困",note:"卦名相同。"},
+  48:{name:"井",note:"卦名相同。"},
+  49:{name:"勒",note:"\"勒\"通\"革\"，改革。"},
+  50:{name:"鼎",note:"卦名相同。"},
+  51:{name:"辰",note:"\"辰\"通\"震\"，雷动。"},
+  52:{name:"根",note:"\"根\"通\"艮\"，山止之义。"},
+  53:{name:"渐",note:"卦名相同。"},
+  54:{name:"归妹",note:"卦名相同。"},
+  55:{name:"丰",note:"卦名相同。"},
+  56:{name:"旅",note:"卦名相同。"},
+  57:{name:"筭",note:"\"筭\"通\"巽\"，顺入计算之义。"},
+  58:{name:"夺",note:"\"夺\"通\"兑\"，悦也。"},
+  59:{name:"涣",note:"卦名相同。"},
+  60:{name:"节",note:"卦名相同。"},
+  61:{name:"中复",note:"\"复\"通\"孚\"，中孚为信。"},
+  62:{name:"少过",note:"\"少\"通\"小\"，小有所过。"},
+  63:{name:"既济",note:"卦名相同。"},
+  64:{name:"未济",note:"卦名相同。"}
+};
+
+/* =========================================
+ * 心法口诀 + 历史印证（前20卦）
+ * ========================================= */
+const HEX_KOUJUE = {
+  1:{kj:"潜龙不动待时飞",hist:{name:"汉高祖刘邦",tale:"刘邦微时为亭长，常为人所轻；起兵于沛而拔咸阳，终成大业。其一生正合乾卦——初九潜龙、九五飞龙、上九亢龙皆备，得其时则飞，失其位则灭。"}},
+  2:{kj:"厚德载物如大地",hist:{name:"萧何辅佐刘邦",tale:"萧何为刘邦治后方、积粮饷，从不与诸将争功；高祖封功臣，独以萧何为首。其性纯阴顺承，正合坤卦——不主而辅，其功万古。"}},
+  3:{kj:"云雷初动建侯利",hist:{name:"周武王克殷",tale:"武王克殷之后，天下未定，分封功臣同姓为诸侯以镇四方。当此屯卦之时，万物始生而险难尚存，必赖建侯立国以扎根基。"}},
+  4:{kj:"童蒙启智赖良师",hist:{name:"孟母三迁",tale:"孟母为子择邻，三迁其居：自墓侧、市旁，至学宫之邻。蒙者，物之稚也；启蒙之要，在择善而处，正合蒙卦\"匪我求童蒙，童蒙求我\"。"}},
+  5:{kj:"云上于天慎进退",hist:{name:"韩信受胯下之辱",tale:"韩信少时贫贱，受恶少凌辱钻其胯下，时人皆笑。信自知未达其时，宁忍辱以待。后归汉拜将，奠定江山。需者，待时也，须有所待。"}},
+  6:{kj:"和不可争慎入门",hist:{name:"鹬蚌相争",tale:"鹬啄蚌肉，蚌钳鹬喙，互不相让，渔者得而并取之。讼卦戒人：争讼相持，两败俱伤；不如各退一步，反得其安。"}},
+  7:{kj:"出师有律严纪明",hist:{name:"诸葛亮挥泪斩马谡",tale:"街亭失守，马谡虽诸葛亮所器重，亦依军法处斩。师卦九二\"在师中吉\"、六五\"长子帅师\"——治军之道，严明纪律，赏罚分明，方能成功。"}},
+  8:{kj:"亲比相辅众心齐",hist:{name:"桃园三结义",tale:"刘备、关羽、张飞共誓结义于桃园，不求同生但求同死。比卦象众水亲附于地，初六\"有孚比之\"——以诚相亲，方能生死相依。"}},
+  9:{kj:"密云不雨蓄微力",hist:{name:"勾践卧薪尝胆",tale:"越王勾践败于吴，臣事夫差三年，归国则卧薪尝胆，励精图治十年生聚。小畜之时，云聚未雨，必先蓄积，待气足而风行雨施。"}},
+  10:{kj:"履虎尾而不咥人",hist:{name:"晏婴使楚",tale:"晏婴出使楚国，楚王屡设陷阱以辱之，晏子皆从容应对，以礼自持。履卦六三\"履虎尾，咥人凶\"——身处险境而能以礼自全者，方为大智。"}},
+  11:{kj:"天地交通万物兴",hist:{name:"文景之治",tale:"汉文帝、景帝轻徭薄赋，与民休息，二十年间国用充盈，百姓安乐。泰卦上下交而其志同——上不扰下、下安其上，方有太平盛世。"}},
+  12:{kj:"天地不交人事乖",hist:{name:"商纣末政",tale:"商纣信妲己、囚比干、远微子，宗庙不修，朝政塞绝。否卦象天地不交、内小外大；君子道消、小人道长之时，宜俭德避难。"}},
+  13:{kj:"同人于野利涉川",hist:{name:"五虎归汉",tale:"刘备得关、张、赵、马、黄五虎，各怀异才而同心归汉。同人卦取离明乾健——必去其私心、出于野公，方能合众成事。"}},
+  14:{kj:"盛大丰有戒奢侈",hist:{name:"唐太宗贞观",tale:"唐太宗虽富有四海，仍以隋亡为鉴，纳魏徵之谏，戒奢从俭，开\"贞观之治\"。大有之时，盛极之际须自损以谦，方可保久。"}},
+  15:{kj:"谦谦君子福禄长",hist:{name:"张良归隐",tale:"张良佐汉得天下，封留侯之后，托病请辞，从赤松子游。谦卦六爻皆吉——盈而能损、贵而能下，故能保身全名。"}},
+  16:{kj:"和乐预备防患早",hist:{name:"周公制礼作乐",tale:"周公辅成王，制礼作乐，定典章于太平之时。豫卦象地奋雷出——和顺而备，居安思危，故周祚八百年而不衰。"}},
+  17:{kj:"随时而动顺势行",hist:{name:"张良择主而事",tale:"张良早年随韩王成而韩亡，转事刘邦而成霸业。随卦象\"随时之义大矣哉\"——非朝秦暮楚，乃识时务而归大义。"}},
+  18:{kj:"积弊既久必振新",hist:{name:"商鞅变法",tale:"秦孝公时秦弱积弊，商鞅以法治变之，垦草令、废井田，秦遂强。蛊卦象山下有风——积坏当治，治蛊须先识弊源。"}},
+  19:{kj:"君临亲民道始光",hist:{name:"汉文帝亲民",tale:"汉文帝亲耕籍田、亲尝汤药，废除肉刑、减赋宽刑。临卦阳气渐长——以宽柔之德临御天下，方得民心顺附。"}},
+  20:{kj:"观天观地观民情",hist:{name:"孔子观周礼",tale:"孔子适周问礼于老聃，归而修诗书、定礼乐。观卦象\"风行地上\"——圣人之观，不在其形而在其神；观天文以察时变，观人文以化天下。"}}
+};
+
+/* =========================================
+ * 帛书道德经 异文（前10章 + 关键章节）
+ * ========================================= */
+const BOSHU_DDJ = {
+  1:{title:"避汉文帝刘恒讳·\"恒\"改\"常\"",text:"通行本：\"道可道，非常道；名可名，非常名。\" 帛书甲乙本皆作：\"道，可道也，非恒道也；名，可名也，非恒名也。\" 帛书\"恒\"字至汉文帝（刘恒）时为避讳改作\"常\"。\"恒\"更显永恒不变之意，乃道之本来。"},
+  2:{title:"帛书句式更原始",text:"通行本\"故有无相生\"之\"故\"字，帛书无。帛书作\"有无之相生也，难易之相成也\"——皆带\"也\"字，更显先秦古语之形态，节奏舒缓而义理周备。"},
+  3:{title:"\"虚心实腹\"次序",text:"通行本\"虚其心，实其腹；弱其志，强其骨\"，帛书相同。然帛书\"使夫智者不敢为也\"作\"使夫知不敢、弗为而已\"——更彻底地否定智巧之为。"},
+  4:{title:"\"湛兮似或存\"",text:"通行本\"湛兮似或存\"，帛书甲本作\"湛呵，似或存\"。帛书多用\"呵\"字代\"兮\"，乃楚方言之痕迹。"},
+  5:{title:"\"多言数穷\"通行解",text:"帛书作\"多闻数穷\"——\"闻\"通\"言\"，但\"多闻\"更指多识广闻，不如\"守中\"。\"中\"为道之冲虚之体。"},
+  6:{title:"\"谷神不死\"作\"浴神\"",text:"帛书作\"浴神不死\"。\"浴\"通\"谷\"，皆指虚空容物之象。\"谷神\"喻道之虚而能生，玄牝之门即天地之根。"},
+  7:{title:"\"非以其无私邪\"",text:"通行本\"非以其无私邪\"，帛书作\"不以其无私舆\"——\"舆\"为助词。义理无大异。"},
+  8:{title:"\"上善若水\"作\"上善似水\"",text:"帛书作\"上善似水\"。\"似\"较\"若\"更显象之约略——上善之德，不可正言其相，但似水之性。"},
+  9:{title:"\"功遂身退\"",text:"通行本\"功遂身退，天之道也\"，帛书作\"功遂身退，天之道也\"——基本一致，乃道家全身保命之要诀。"},
+  10:{title:"\"载营魄抱一\"",text:"帛书作\"戴营魄抱一\"——\"戴\"为承载之意。\"营魄\"即魂魄，\"抱一\"即守道。此章为修炼内丹之纲领。"},
+  19:{title:"重大异文！\"绝圣弃智\"作\"绝声弃辩\"",text:"通行本\"绝圣弃智，民利百倍\"，帛书甲本作\"绝声弃辩，民利百倍\"。学者多以为帛书更近原意——批判巧言辩才而非反对圣贤。此为帛书最重要异文之一。"},
+  38:{title:"《德经》在前·篇序倒置",text:"帛书甲乙本皆为\"德经\"在前、\"道经\"在后，今本则相反。学者认为帛书或是更古传本：先言德之实践，后究道之本体。"},
+  49:{title:"\"圣人无常心\"作\"圣人恒无心\"",text:"帛书作\"圣人恒无心，以百姓之心为心\"——\"恒无心\"更彻底，圣人非偶尔无心，乃恒常如此。"},
+  64:{title:"\"民之从事\"段次",text:"帛书与通行本本章顺序略有差异，但\"千里之行始于足下\"皆同。"},
+  81:{title:"\"信言不美\"为终章",text:"帛书《道经》部分以\"信言不美，美言不信\"结尾，与通行本同，为全书之结语。"}
+};
+
+/* =========================================
+ * 命理 · 滴天髓 十天干口诀与解读
+ * ========================================= */
+const TIANGAN_SHEN = [
+  {name:"甲",wx:"木",yy:"阳",icon:"参天大树",
+   koujue:"甲木参天，脱胎要火。春不容金，秋不容土。火炽乘龙，水宕骑虎。地润天和，植立千古。",
+   modern:"甲木如参天古木，性格正直坚刚、有领导欲。春木旺盛而忌金来劈伐；秋木虽弱而根深仍强。火旺则坐辰（水库）以润身，水多则坐寅（火土生地）以暖根。"},
+  {name:"乙",wx:"木",yy:"阴",icon:"花草藤萝",
+   koujue:"乙木虽柔，刲羊解牛。怀丁抱丙，跨凤乘猴。虚湿之地，骑马亦忧。藤萝系甲，可春可秋。",
+   modern:"乙木如花草藤萝，柔韧可绕柱攀木。生申酉月得丙丁火透，不畏金旺。最喜甲木为依——藤萝系甲，可春可秋皆宜。"},
+  {name:"丙",wx:"火",yy:"阳",icon:"太阳日轮",
+   koujue:"丙火猛烈，欺霜侮雪。能煅庚金，逢辛反怯。土众成慈，水猖显节。虎马犬乡，甲木若来，必当焚灭。",
+   modern:"丙火如太阳，光明猛烈。能炼庚金（顽金），但遇辛金（柔金）反多情而怯。土多则慈和，水汪则显节义。寅午戌全见甲木，必焚灭——火太旺反伤其用。"},
+  {name:"丁",wx:"火",yy:"阴",icon:"灯烛之光",
+   koujue:"丁火柔中，内性昭融。抱乙而孝，合壬而忠。旺而不烈，衰而不穷，如有嫡母，可秋可冬。",
+   modern:"丁火如灯烛，柔中而明。抱乙木为孝（柔生柔），合壬水为忠（阴阳相合）。旺不至烈、衰不至灭，得甲木为母，可秋可冬皆有依。"},
+  {name:"戊",wx:"土",yy:"阳",icon:"高原山岳",
+   koujue:"戊土固重，既中且正。静翕动辟，万物司命。水润物生，火燥物病。若在艮坤，怕冲宜静。",
+   modern:"戊土如高山高原，厚重稳定，主万物生育。水润则万物生，火炎则万物焦。生于艮（寅）坤（申）月，怕冲宜静——四生之地动则不安。"},
+  {name:"己",wx:"土",yy:"阴",icon:"田园湿土",
+   koujue:"己土卑湿，中正蓄藏。不愁木盛，不畏水狂。火少火晦，金多金光。若要物旺，宜助宜帮。",
+   modern:"己土如田园之土，湿润含养。不愁木盛（能容）、不畏水狂（能纳）。火多反晦（湿土晦火），金多反光（泥养金）。要发用须有比劫帮扶。"},
+  {name:"庚",wx:"金",yy:"阳",icon:"刀剑顽铁",
+   koujue:"庚金带煞，刚健为最。得水而清，得火而锐。土润则生，土干则脆。能赢甲兄，输于乙妹。",
+   modern:"庚金如顽铁带煞，性格刚硬。得水洗炼则清，得火锻炼则锐。湿土生金，燥土脆金。能伐甲木（甲必折），却被乙木（藤萝）所缠。"},
+  {name:"辛",wx:"金",yy:"阴",icon:"珠玉首饰",
+   koujue:"辛金软弱，温润而清。畏土之叠，乐水之盈。能扶社稷，能救生灵。热则喜母，寒则喜丁。",
+   modern:"辛金如珠玉首饰，温润清贵。畏戊土叠重（埋金），乐壬水盈澈（淘金）。热（夏）则喜己土（湿润生金），寒（冬）则喜丁火（暖身）。"},
+  {name:"壬",wx:"水",yy:"阳",icon:"江河大水",
+   koujue:"壬水通河，能泄金气，刚中之德，周流不滞。通根透癸，冲天奔地。化则有情，从则相济。",
+   modern:"壬水如江河大水，能泄金气、生木性。通根癸水则势猛——冲天奔地。合丁火则化木有情，从势则随强者。"},
+  {name:"癸",wx:"水",yy:"阴",icon:"雨露泉水",
+   koujue:"癸水至弱，达于天津。得龙而运，功化斯神。不愁火土，不论庚辛。合戊见火，化象斯真。",
+   modern:"癸水至弱如雨露，但能达天行运。坐辰（龙）则化神。不愁火土（湿润为常）、不论庚辛（不依金生）。合戊土见火，化火真矣。"}
+];
+
+/* 旺衰表（行=天干，列=季节） */
+const WS_BY_SEASON = {
+  甲:{春:"旺",夏:"休",秋:"死",冬:"相",长夏:"囚"},
+  乙:{春:"旺",夏:"休",秋:"死",冬:"相",长夏:"囚"},
+  丙:{春:"相",夏:"旺",秋:"囚",冬:"死",长夏:"休"},
+  丁:{春:"相",夏:"旺",秋:"囚",冬:"死",长夏:"休"},
+  戊:{春:"死",夏:"相",秋:"休",冬:"囚",长夏:"旺"},
+  己:{春:"死",夏:"相",秋:"休",冬:"囚",长夏:"旺"},
+  庚:{春:"囚",夏:"死",秋:"旺",冬:"休",长夏:"相"},
+  辛:{春:"囚",夏:"死",秋:"旺",冬:"休",长夏:"相"},
+  壬:{春:"休",夏:"囚",秋:"相",冬:"旺",长夏:"死"},
+  癸:{春:"休",夏:"囚",秋:"相",冬:"旺",长夏:"死"}
+};
+
+/* 十神 */
+const SHISHEN = [
+  {name:"比肩",rel:"同我同性",sym:"兄弟、同事、自我",pos:"独立自主，朋友帮扶，群体感",neg:"过旺：独断刚愎；过弱：依赖他人"},
+  {name:"劫财",rel:"同我异性",sym:"竞争对手、夺财之人",pos:"敢拼敢闯，胆识过人",neg:"过旺：破财损妻；过弱：缺乏魄力"},
+  {name:"食神",rel:"我生同性",sym:"才艺、子女（女命）、口福",pos:"温和善良，才艺横溢，享福之神",neg:"过旺：耽于安逸；过弱：表达受限"},
+  {name:"伤官",rel:"我生异性",sym:"才华、表现、女命之子",pos:"聪慧敏捷，创造力强，光彩照人",neg:"过旺：傲慢忌官；过弱：才华埋没"},
+  {name:"偏财",rel:"我克同性",sym:"偏门财、父亲、男命情人",pos:"豪爽仗义，财来财去，机遇缘",neg:"过旺：风流耗财；过弱：财运平平"},
+  {name:"正财",rel:"我克异性",sym:"正业财、男命妻、稳定收入",pos:"踏实务实，节俭持家，稳定富足",neg:"过旺：吝啬执念；过弱：财源不稳"},
+  {name:"七杀",rel:"克我同性",sym:"压力、敌人、女命情夫",pos:"有制则为偏官——果敢有谋",neg:"无制则攻身——多病祸、压力大"},
+  {name:"正官",rel:"克我异性",sym:"名誉、地位、女命之夫",pos:"自律守礼，权位声望，规矩端正",neg:"过旺：拘谨怯懦；过弱：缺乏约束"},
+  {name:"偏印",rel:"生我同性",sym:"偏门学问、继母、孤独",pos:"思维独到，专精偏术，敏锐",neg:"过旺：孤僻多疑；过弱：难得贵助"},
+  {name:"正印",rel:"生我异性",sym:"母亲、知识、贵人、文凭",pos:"仁厚好学，受庇护，名声佳",neg:"过旺：依赖懒散；过弱：学业不顺"}
+];
+
+/* =========================================
+ * 道藏 · 三洞四辅 / 内丹 / 功法 / 经典 / 名句
+ * ========================================= */
+const SAN_DONG = [
+  {name:"洞真部",sub:"上清经系",desc:"以《上清大洞真经》为首，重内修养性、存思炼神。陶弘景为代表。",rep:"上清大洞真经、黄庭经、九真中经"},
+  {name:"洞玄部",sub:"灵宝经系",desc:"以《灵宝度人经》为首，重斋醮科仪、济度生灵。",rep:"灵宝无量度人上品妙经、五符序"},
+  {name:"洞神部",sub:"三皇经系",desc:"以《三皇文》为首，重符箓法术、召神驱邪。",rep:"三皇内文、三皇文、洞神八帝妙精经"}
+];
+const SI_FU = [
+  {name:"太玄部",desc:"辅洞真。以《道德经》为首，老子之学。"},
+  {name:"太平部",desc:"辅洞玄。以《太平经》为首，早期天师道经典。"},
+  {name:"太清部",desc:"辅洞神。以《太清丹经》为首，外丹黄白之术。"},
+  {name:"正一部",desc:"贯通三洞。正一派符箓法。"}
+];
+
+const NEIDAN = {
+  trio:[
+    {name:"精",desc:"人体最基础的生命能量。先天之精由父母所赋，后天之精由饮食水谷化生。守精固元乃修道之始。",exer:"守精：早卧早起、节欲节食、避风寒"},
+    {name:"气",desc:"运行的生命力，沟通精与神。呼吸之气为外气，内运之气为内气（真气）。",exer:"调气：腹式呼吸、胎息、吐纳六字诀"},
+    {name:"神",desc:"精神、意识与灵性。元神为先天，识神为后天。修道在于养元神而息识神。",exer:"养神：静坐凝神、止念、内观"}
+  ],
+  process:[
+    {name:"炼精化气",desc:"百日筑基。固守元精，使精充满下丹田，化为元气上行。"},
+    {name:"炼气化神",desc:"十月怀胎。引气循督任二脉行小周天，结成圣胎，转化为元神。"},
+    {name:"炼神还虚",desc:"三年哺乳。神归虚空本源，与道合一，谓之金丹大成。"},
+    {name:"炼虚合道",desc:"九年面壁。虚极静笃，物我两忘，乃达至真。"}
+  ],
+  schools:[
+    {name:"南宗",founder:"张伯端·紫阳真人",core:"先命后性。以《悟真篇》为纲，主炼精化气为起步。"},
+    {name:"北宗（全真道）",founder:"王重阳·重阳真人",core:"先性后命。以心性清净为基础，重视参禅悟道。"}
+  ]
+};
+
+const GONGFA = [
+  {name:"导引",desc:"肢体运动配合呼吸吐纳，使气血流通、筋骨舒展。古有华佗五禽戏、八段锦、易筋经，皆其流。",dian:"《养性延命录》：导引者，能愈百病，神仙之要术。"},
+  {name:"胎息",desc:"返归胎中之息——绵绵若存、若有若无，气归脐下丹田。是内丹基础功法。",dian:"《胎息经》：胎从伏气中结，气从有胎中息。气入身来为之生，神去离形为之死。"},
+  {name:"存思",desc:"内观存想脏腑神明、星宿真人。上清派核心修法。",dian:"《黄庭经》：泥丸百节皆有神，存思可使百神朝元。"},
+  {name:"守一",desc:"守神于一处（多守上中下三丹田）。庄子\"我守其一，以处其和\"，太平经亦重守一。",dian:"《太平经》：夫守一者，可以度世，可以消灾。"},
+  {name:"服气",desc:"吸服天地元气以代食。多与辟谷相辅。须有师承，不可妄学。",dian:"《幻真先生服内元气诀》：内气者，自身之元气也；非外取也。"},
+  {name:"内观",desc:"返观内照五脏六腑。\"内观其心，心无其心；外观其形，形无其形\"。",dian:"《太上老君内观经》：心者神之舍，神者心之主。"}
+];
+
+const DAOZANG_CLASSICS = [
+  {name:"悟真篇",author:"张伯端（紫阳真人）",dynasty:"宋",
+   intro:"南宗祖师张紫阳所著，全书以诗词形式阐发内丹修炼。共九十首七言绝句、十二首五言四韵、一首西江月调，集药物、火候、鼎器之奥义于一身。\"悟真\"者，悟得真常之道也。后世内丹学之南宗皆奉为经典。"},
+  {name:"钟吕传道集",author:"施肩吾述",dynasty:"唐末",
+   intro:"传为钟离权与吕洞宾问答之录。十八问详论真仙、阴阳、天地、日月、四时、五行、水火、龙虎、铅汞、药物、丹道、河车、采药、炼形、还丹、炼气、朝元、内观——内丹理论之总纲。"},
+  {name:"黄庭经",author:"魏华存（传）",dynasty:"魏晋",
+   intro:"分内景、外景两篇，以七言韵语写成。\"黄庭\"者，三丹田之中宫也。详述存思五脏六腑、二十四真神之法。上清派根本经典，王羲之尝抄《黄庭经》换鹅。"},
+  {name:"胎息经",author:"幻真先生注本最古",dynasty:"唐",
+   intro:"全文仅八十余字而尽内丹纲要。\"胎从伏气中结，气从有胎中息\"——返归胎中之息，使气住神留，方能长生。诸多内丹经论皆从此衍出。"},
+  {name:"太上老君内观经",author:"佚名",dynasty:"唐",
+   intro:"专论内观之法。\"心者神之舍，神者心之主\"——心安则神安，神安则气定，气定则形固。乃道教心学之要典，与禅宗\"明心见性\"参互相发。"},
+  {name:"周易参同契",author:"魏伯阳",dynasty:"东汉",
+   intro:"被誉为\"万古丹经王\"。借《周易》卦爻论丹道——以乾坤为鼎器、坎离为药物、十二消息卦为火候。后世内外丹经皆奉为圭臬，朱熹亦曾注释。"}
+];
+
+const DAN_QUOTES = [
+  {text:"上德无为而无以为，下德为之而有以为。",src:"老子·三十八章",trans:"上等的德行无所作为而合于自然，下等的德行刻意为之反而落于人为。"},
+  {text:"载营魄抱一，能无离乎？专气致柔，能婴儿乎？",src:"老子·十章",trans:"承载魂魄，守一不离；专一其气，柔和如婴——此修道之本。"},
+  {text:"致虚极，守静笃。万物并作，吾以观复。",src:"老子·十六章",trans:"虚到极致，静到深处。万物在动而我观其归。"},
+  {text:"胎从伏气中结，气从有胎中息。",src:"胎息经",trans:"胎是在伏气中结成的，气是在胎中生息的——内丹之根本。"},
+  {text:"我命在我不在天。",src:"抱朴子·内篇",trans:"长生与否在自己不在天命——道家积极的生命观。"},
+  {text:"心者神之舍，神者心之主。",src:"太上老君内观经",trans:"心是神的居所，神是心的主宰。"},
+  {text:"虚其心，实其腹；弱其志，强其骨。",src:"老子·三章",trans:"净化人心、温饱体魄、淡化意志、强健筋骨。"},
+  {text:"生之徒十有三，死之徒十有三。",src:"老子·五十章",trans:"长寿之人十之有三，短命之人十之有三——生死有道。"},
+  {text:"上士闻道，勤而行之。",src:"老子·四十一章",trans:"上等根器之人闻道则全力实践。"},
+  {text:"涤除玄览，能无疵乎？",src:"老子·十章",trans:"涤除心镜上的尘埃，能否毫无瑕疵？——心斋之要。"},
+  {text:"窈兮冥兮，其中有精；其精甚真，其中有信。",src:"老子·二十一章",trans:"幽远深邃中蕴含真精，真精至真而不假。"},
+  {text:"其神凝，使物不疵疠而年穀熟。",src:"庄子·逍遥游",trans:"其神凝聚，能使万物不患疫疠而五穀丰熟。"},
+  {text:"夫守一者，可以度世，可以消灾。",src:"太平经",trans:"守一之法可使人超脱世俗、消除灾患。"},
+  {text:"安时而处顺，哀乐不能入也。",src:"庄子·养生主",trans:"安于天时、顺乎变化，则哀乐不能扰心。"},
+  {text:"金丹大道，至简至易。",src:"悟真篇",trans:"金丹大道的根本极为简单，唯在心诚。"}
+];
+
+/* =========================================
+ * 体质测试题
+ * ========================================= */
+const TIZHI_Q = [
+  {q:"清晨醒来，你最常见的状态是？",opts:[
+    {t:"早醒、思绪如泉涌，闲不下来",wx:"木"},
+    {t:"精神振奋、想做事、说话快",wx:"火"},
+    {t:"懒懒不愿起，吃饱才有力",wx:"土"},
+    {t:"清醒冷静、有条理，不爱多语",wx:"金"},
+    {t:"赖床、爱多想、起床慢",wx:"水"}
+  ]},
+  {q:"压力大的时候，你的身体最先反应在？",opts:[
+    {t:"两胁胀、肩颈紧、易怒",wx:"木"},
+    {t:"心慌失眠、口苦舌燥",wx:"火"},
+    {t:"胃口差、腹胀、思虑过度",wx:"土"},
+    {t:"鼻塞、咳嗽、皮肤干",wx:"金"},
+    {t:"腰酸、易疲、怕冷",wx:"水"}
+  ]},
+  {q:"你最爱的食物口感倾向？",opts:[
+    {t:"酸味（醋、山楂、梅子）",wx:"木"},
+    {t:"苦味（咖啡、苦瓜、黑巧）",wx:"火"},
+    {t:"甜味（糖、糕点、米面）",wx:"土"},
+    {t:"辛辣（葱蒜、辣椒、姜）",wx:"金"},
+    {t:"咸鲜（海产、酱、腌菜）",wx:"水"}
+  ]},
+  {q:"情绪上你最容易陷入？",opts:[
+    {t:"愤怒、急躁、不耐烦",wx:"木"},
+    {t:"过喜、亢奋、停不下",wx:"火"},
+    {t:"忧思、担心、想太多",wx:"土"},
+    {t:"悲伤、失落、孤寂",wx:"金"},
+    {t:"恐惧、犹疑、退缩",wx:"水"}
+  ]},
+  {q:"最理想的休息方式是？",opts:[
+    {t:"出去走走、爬山、看绿色",wx:"木"},
+    {t:"和朋友聚会聊天、笑闹",wx:"火"},
+    {t:"安稳吃顿饭、午睡一觉",wx:"土"},
+    {t:"独处听音乐、整理东西",wx:"金"},
+    {t:"泡澡、看水、安静读书",wx:"水"}
+  ]}
+];
+const TIZHI_RESULT = {
+  木:{title:"木型 · 升发体质",adv:"性格疏达不喜束缚，肝胆系统较敏感。养生重在疏肝理气：宜食酸味（适量）、晨起拉伸、多接触绿色与自然，避免久坐压抑。情绪调节为关键——不积怒。"},
+  火:{title:"火型 · 阳明体质",adv:"心火偏旺，热情但易上火。养生宜清心泻火：苦味（莲子心、绿茶）、午后小憩、避免过度兴奋与熬夜。修\"安静守神\"为要。"},
+  土:{title:"土型 · 中和体质",adv:"脾胃为后天之本，重在饮食有节。宜温热饮食、慎食生冷油腻；多走动以助运化。情绪上宜疏\"思\"——不过度操心则脾胃自和。"},
+  金:{title:"金型 · 收敛体质",adv:"肺主皮毛，易感秋燥。养生宜润肺生津：白色食物（梨、银耳、百合）、深呼吸、早睡。情绪宜疏\"悲\"——不沉湎于失落。"},
+  水:{title:"水型 · 收藏体质",adv:"肾为先天之本，根基所在。养生宜温补不耗：黑色食物（黑豆、芝麻、桑椹）、避寒保暖、节欲保精。情绪宜化\"恐\"——以勇定志。"}
+};
+
+/* =========================================
  * 应用逻辑（先占位，待数据完整后续填充）
  * ========================================= */
 function pad(n){return n<10?"0"+n:""+n}
@@ -1296,7 +1796,13 @@ const State = {
   divineResult:null,
   resultContext:"general",
   coins:[],
-  coinHexLines:[]
+  coinHexLines:[],
+  questionType:"general",  // 问事类别
+  hexDetailTab:"main",      // 六十四卦详情tab：main/boshu/koujue
+  ddjDetailTab:"main",      // 道德经详情tab：main/boshu
+  miSelected:0,             // 命理 - 选中的天干索引
+  tizhiAnswers:[],          // 五行体质测试答案
+  tizhiShow:false           // 是否显示体质测试
 };
 
 function dayOfYear(d){
@@ -1350,6 +1856,150 @@ function smallSvgYao(lines){
   }
   svg+=`</svg>`;
   return svg;
+}
+
+/* ========= 六爻火珠林 助手函数 ========= */
+function getBaguaName(lines){ // lines: 三爻数组 [初,中,上]，自下而上
+  // 编码：初爻=1位，中爻=2位，上爻=4位
+  const map=['坤','震','坎','兑','艮','离','巽','乾'];
+  const idx=lines[0]*1+lines[1]*2+lines[2]*4;
+  return map[idx];
+}
+function getInnerOuterName(hexLines){
+  const inner=getBaguaName(hexLines.slice(0,3));
+  const outer=getBaguaName(hexLines.slice(3,6));
+  return {inner,outer};
+}
+function getHexPalace(hexId){
+  for(const palace of Object.keys(BAGUA_PALACE)){
+    const idx=BAGUA_PALACE[palace].hexes.indexOf(hexId);
+    if(idx>=0){
+      const shi=SHI_YAO_IDX[idx];
+      const ying=(shi+3)%6;
+      return {palace,palaceWx:BAGUA_PALACE[palace].wx,position:idx,positionName:POSITION_NAMES[idx],shi,ying};
+    }
+  }
+  return null;
+}
+function getNajiaForHex(hexLines){
+  // 内卦取本卦初二三爻天干地支，外卦取四五六爻天干地支
+  const {inner,outer}=getInnerOuterName(hexLines);
+  const result=[];
+  for(let i=0;i<3;i++){
+    const ngz=NAJIA_TABLE[inner][i];
+    result.push({tg:ngz[0],dz:ngz[1],wx:DIZHI_WX[ngz[1]]});
+  }
+  for(let i=0;i<3;i++){
+    const ngz=NAJIA_TABLE[outer][3+i];
+    result.push({tg:ngz[0],dz:ngz[1],wx:DIZHI_WX[ngz[1]]});
+  }
+  return result; // 自下而上 6 爻
+}
+function getLiushenSeq(dayGan){
+  const startIdx=LIUSHEN_RULE[dayGan]||0;
+  const seq=[];
+  for(let i=0;i<6;i++) seq.push(LIUSHEN_ORDER[(startIdx+i)%6]);
+  return seq; // 自下而上
+}
+/* 当前日干（简化版：用当前日期 sequence number 推日干，不要求精确） */
+function currentDayGan(){
+  const d=new Date();
+  // 1899-12-30 为参考日（甲子日附近），用日数模 10
+  const ref=new Date(1900,0,1);
+  const diff=Math.floor((d-ref)/86400000);
+  // 1900-01-01 为庚子日（实际，由万年历反查），故日干 idx = (diff + 6) % 10
+  const idx=((diff+6)%10+10)%10;
+  return TIANGAN[idx].name;
+}
+function currentMonthZhi(){
+  // 简化：阳历月转地支（寅月=立春后），不严谨，仅用于旺衰演示
+  const m=new Date().getMonth()+1;
+  const map={1:"丑",2:"寅",3:"卯",4:"辰",5:"巳",6:"午",7:"未",8:"申",9:"酉",10:"戌",11:"亥",12:"子"};
+  return map[m];
+}
+
+/* 综合分析一个卦：返回完整的六爻信息 + 占断要点 */
+function analyzeHex(hex,dynamicAll,qtype){
+  const palace=getHexPalace(hex.id);
+  if(!palace)return null;
+  const najia=getNajiaForHex(hex.lines);
+  const dayGan=currentDayGan();
+  const liushen=getLiushenSeq(dayGan);
+  const monthZhi=currentMonthZhi();
+  // 每爻六亲、旺衰
+  const yaos=[];
+  for(let i=0;i<6;i++){
+    const n=najia[i];
+    yaos.push({
+      idx:i,
+      pos:hex.yao[i].pos,
+      yang:hex.lines[i]===1,
+      tg:n.tg,
+      dz:n.dz,
+      wx:n.wx,
+      liuqin:getLiuqin(palace.palaceWx,n.wx),
+      liushen:liushen[i],
+      ws:isWangXiang(n.wx,monthZhi),
+      isDyn:(dynamicAll||[]).includes(i),
+      isShi:i===palace.shi,
+      isYing:i===palace.ying
+    });
+  }
+  // 用神信息
+  const ys=YONGSHEN_MAP[qtype]||YONGSHEN_MAP.general;
+  return {palace,yaos,dayGan,monthZhi,yongshen:ys};
+}
+
+function judgeDivination(analysis,hex,changed,qtype){
+  const ys=analysis.yongshen;
+  const yaos=analysis.yaos;
+  // 找出用神所在爻
+  let yongYaos=[];
+  if(ys.primary==="世爻"){
+    yongYaos=[yaos.find(y=>y.isShi)];
+  }else{
+    yongYaos=yaos.filter(y=>y.liuqin===ys.primary);
+  }
+  const yongStatus=yongYaos.map(y=>`${y.pos}（${y.tg}${y.dz}·${y.wx}·${y.ws}）`).join("、")||"无（用神不上卦，须以伏神或飞神断之）";
+  // 世应分析
+  const shi=yaos.find(y=>y.isShi);
+  const ying=yaos.find(y=>y.isYing);
+  let shiYingNote="";
+  if(shi&&ying){
+    if(WUXING_GEN[ying.wx]===shi.wx) shiYingNote="应生世——他人主动利我，事可成。";
+    else if(WUXING_GEN[shi.wx]===ying.wx) shiYingNote="世生应——我反向他付出，事虽可成而劳。";
+    else if(WUXING_KE[shi.wx]===ying.wx) shiYingNote="世克应——我能主导，事可成而对方不甘。";
+    else if(WUXING_KE[ying.wx]===shi.wx) shiYingNote="应克世——对方不利于我，凡事谨慎。";
+    else shiYingNote="世应比和——双方同心，宜协作。";
+  }
+  // 动爻含义
+  const dyns=yaos.filter(y=>y.isDyn);
+  let dynNote="";
+  if(dyns.length===0){
+    dynNote="六爻安静，事态稳定。看世爻所持六亲定事类。";
+  }else if(dyns.length===1){
+    const d=dyns[0];
+    dynNote=`独发${d.pos}（${d.liuqin}·${d.liushen}）：动爻为变化之机。${d.liuqin==="官鬼"?"官鬼动主事来扰、忧、压力。":d.liuqin==="妻财"?"妻财动主财动、求得物利。":d.liuqin==="父母"?"父母动主文书、长辈、辛劳之事。":d.liuqin==="子孙"?"子孙动主喜、解、福禄。":"兄弟动主朋友、破财、阻隔。"}`;
+  }else{
+    dynNote=`乱动${dyns.length}爻：以旺相之爻为主用。当前动爻：${dyns.map(d=>`${d.pos}（${d.liuqin}·${d.ws}）`).join("、")}。`;
+  }
+  // 综合建议
+  let advice="";
+  const yongStr=yongYaos[0]?yongYaos[0].ws:"";
+  if(ys.primary!=="世爻"){
+    if(yongStr==="旺"||yongStr==="相") advice="用神旺相得力，所谋之事顺遂可成。";
+    else if(yongStr==="休") advice="用神休囚不力，事情进展平缓，需借外援。";
+    else if(yongStr==="囚"||yongStr==="死") advice="用神无气，所求之事勉强难成，宜延后或转向。";
+    else advice="用神不上卦，需观伏神或转看辅神。";
+  }else{
+    advice=shiYingNote;
+  }
+  // 加入变卦提示
+  let changeNote="";
+  if(changed){
+    changeNote=`本卦${hex.name}变${changed.name}——事态由\"${hex.meaning}\"向\"${changed.meaning}\"流转。`;
+  }
+  return {yongStatus,shiYingNote,dynNote,advice,changeNote,note:YONGSHEN_NOTE[qtype]||""};
 }
 
 /* ========= Tab 1 home ========= */
@@ -1501,7 +2151,9 @@ function renderDdjDetail(id){
   const isRead=readSet.has(id);
   const nextCh=DDJ.find(c=>c.id===id+1);
   const view=document.getElementById('view');
-  // build glossary HTML
+  const tab=State.ddjDetailTab||'main';
+
+  // 主tab内容
   let glossaryHTML='';
   if(ch.glossary&&ch.glossary.length){
     glossaryHTML=`<div class="glossary-section"><div class="glossary-title">难 词 注 解</div><div class="glossary-grid">`;
@@ -1510,11 +2162,7 @@ function renderDdjDetail(id){
     });
     glossaryHTML+=`</div></div>`;
   }
-  view.innerHTML=`
-    <button class="detail-back" id="back-btn">← 返 回</button>
-    <div class="chapter-no">第 ${chNum(ch.id)} 章</div>
-    <div class="chapter-title">${escHTML(ch.title)}</div>
-
+  const mainHTML=`
     <div class="section">
       <div class="section-label">原 文</div>
       <div class="section-content original">${escHTML(ch.original)}</div>
@@ -1536,13 +2184,44 @@ function renderDdjDetail(id){
       <div class="section-label">现 代 感 悟</div>
       <div class="section-content insight">${escHTML(ch.insight)}</div>
     </div>
+  `;
 
-    <div style="display:flex;gap:12px;margin-top:8px">
+  // 帛书tab内容
+  const bs=BOSHU_DDJ[id];
+  let boshuHTML='';
+  if(bs){
+    boshuHTML=`
+    <div class="boshu-card">
+      <div style="font-size:14px;color:var(--red);letter-spacing:3px;margin-bottom:10px">${escHTML(bs.title)}</div>
+      <div style="font-size:14px;line-height:2;color:var(--ink-2)">${escHTML(bs.text)}</div>
+    </div>
+    <div class="duan-card" style="margin-top:14px">
+      <div class="duan-title">帛 书 老 子 简 介</div>
+      <div>1973年马王堆汉墓出土帛书《老子》甲乙本——甲本约抄于汉初（前206-前195年），乙本约抄于汉文帝时期。两本皆\"德经在前、道经在后\"（与今本相反），且无章节划分。学者普遍认为帛书更接近《老子》古貌。</div>
+    </div>
+    `;
+  }else{
+    boshuHTML=`<div class="empty">此章帛书数据待补<div style="font-size:11px;margin-top:8px;color:var(--ink-3)">已收录帛书要点：1-10、19、38、49、64、81 章</div></div>`;
+  }
+
+  let bodyHTML=tab==='boshu'?boshuHTML:mainHTML;
+
+  view.innerHTML=`
+    <button class="detail-back" id="back-btn">← 返 回</button>
+    <div class="chapter-no">第 ${chNum(ch.id)} 章</div>
+    <div class="chapter-title">${escHTML(ch.title)}</div>
+    <div class="detail-tabs">
+      <div class="detail-tab${tab==='main'?' active':''}" data-t="main">通 行 本</div>
+      <div class="detail-tab${tab==='boshu'?' active':''}" data-t="boshu">帛 书 版</div>
+    </div>
+    ${bodyHTML}
+
+    <div style="display:flex;gap:12px;margin-top:24px">
       <button class="mark-read${isRead?' done':''}" id="mark-btn" style="flex:1">${isRead?'已 读 · 取 消':'标 记 已 读'}</button>
       ${nextCh?`<button class="mark-read" id="next-ch-btn" style="flex:1;background:#f5f0e8;color:#1A1A1A;border:1px solid #C8BFA8">下一章 · ${escHTML(nextCh.title)} →</button>`:''}
     </div>
   `;
-  document.getElementById('back-btn').addEventListener('click',()=>{State.detail=null;render()});
+  document.getElementById('back-btn').addEventListener('click',()=>{State.detail=null;State.ddjDetailTab='main';render()});
   document.getElementById('mark-btn').addEventListener('click',()=>{
     const s=getReadChapters();
     if(s.has(id))s.delete(id);else s.add(id);
@@ -1552,10 +2231,14 @@ function renderDdjDetail(id){
   if(nextCh){
     document.getElementById('next-ch-btn').addEventListener('click',()=>{
       const s=getReadChapters();s.add(id);setReadChapters(s);
+      State.ddjDetailTab='main';
       State.detail={type:'ddj',id:nextCh.id};
       render();
     });
   }
+  view.querySelectorAll('.detail-tab').forEach(t=>t.addEventListener('click',()=>{
+    State.ddjDetailTab=t.dataset.t;renderDdjDetail(id);
+  }));
 }
 
 function renderZhuangziDetail(id){
@@ -1678,23 +2361,18 @@ function renderHexDetail(id){
   const learned=getLearnedHex();
   const isLearned=learned.has(id);
   const view=document.getElementById('view');
+  const tab=State.hexDetailTab||'main';
+
+  // 主卦内容
   let yaoHTML='';
-  h.yao.forEach((y,i)=>{
+  h.yao.forEach(y=>{
     yaoHTML+=`<div class="yao-item">
       <div class="yao-pos">${y.pos}</div>
       <div class="yao-ci">${escHTML(y.ci)}</div>
       <div class="yao-note">${escHTML(y.note)}</div>
     </div>`;
   });
-
-  view.innerHTML=`
-    <button class="detail-back" id="back-btn">← 返 回</button>
-    ${svgYao(h.lines)}
-    <div class="hex-name-block">
-      <div class="hex-name-zh">${h.name}</div>
-      <div class="hex-name-no">第${chNum(h.id)}卦 · ${h.alias}</div>
-    </div>
-
+  const mainHTML=`
     <div class="section">
       <div class="section-label">卦 辞</div>
       <div class="section-content original">${escHTML(h.gua_ci)}</div>
@@ -1715,15 +2393,295 @@ function renderHexDetail(id){
       <div class="section-label">象 征 与 运 用</div>
       <div class="section-content">${escHTML(h.usage)}</div>
     </div>
-    <button class="mark-read${isLearned?' done':''}" id="mark-btn">${isLearned?'已 学 · 取 消':'标 记 已 学'}</button>
   `;
-  document.getElementById('back-btn').addEventListener('click',()=>{State.detail=null;render()});
+
+  // 帛书 tab
+  const boshu=BOSHU_HEX[id];
+  let boshuHTML='';
+  if(boshu){
+    let yaoChange='';
+    if(boshu.yao&&boshu.yao.length){
+      yaoChange=`<div class="section-label" style="margin:18px 0 10px">爻 辞 异 文</div>`;
+      boshu.yao.forEach(y=>{
+        yaoChange+=`<div class="boshu-card" style="background:var(--bg)">
+          <div style="font-size:13px;color:var(--red);letter-spacing:2px;margin-bottom:6px">${escHTML(y.pos)}</div>
+          <div style="font-size:14px;line-height:1.9"><span style="color:var(--ink)">帛书：${escHTML(y.b)}</span><br><span style="color:var(--ink-3)">通行：${escHTML(y.t)}</span></div>
+          <div style="font-size:12px;color:var(--ink-3);margin-top:8px;line-height:1.7">${escHTML(y.note)}</div>
+        </div>`;
+      });
+    }
+    boshuHTML=`
+    <div class="boshu-card">
+      <div class="boshu-name-row">
+        <div class="boshu-name-big">${escHTML(boshu.name)}</div>
+        <div>
+          <div class="boshu-vs">通 行 本</div>
+          <div style="font-size:24px;letter-spacing:6px">${escHTML(h.name)}</div>
+        </div>
+      </div>
+      <div style="font-size:13px;line-height:1.9;color:var(--ink-2)">${escHTML(boshu.note)}</div>
+    </div>
+    ${yaoChange}
+    <div class="duan-card" style="margin-top:18px">
+      <div class="duan-title">帛 书 易 经 简 介</div>
+      <div>1973年长沙马王堆三号汉墓出土，下葬于汉文帝十二年（前168年），是目前所见最早的《周易》传本。帛书与通行本（王弼本）共有35个卦名差异、卦序完全不同（帛书按八宫制，通行本按错综制），保留了大量先秦古字假借。</div>
+    </div>`;
+  }else{
+    boshuHTML=`<div class="empty">此卦帛书数据待补</div>`;
+  }
+
+  // 心法 tab
+  const kj=HEX_KOUJUE[id];
+  let kjHTML='';
+  if(kj){
+    kjHTML=`
+    <div class="kj-card">
+      <div class="kj-text">${escHTML(kj.kj)}</div>
+      <div class="kj-meta">心 法 口 诀</div>
+    </div>
+    <div class="section" style="margin-top:18px">
+      <div class="section-label">历 史 印 证</div>
+      <div class="history-tale">
+        <div class="history-tale-name">${escHTML(kj.hist.name)}</div>
+        <div>${escHTML(kj.hist.tale)}</div>
+      </div>
+    </div>`;
+  }else{
+    kjHTML=`<div class="empty">心 法 待 补</div>`;
+  }
+
+  let bodyHTML=mainHTML;
+  if(tab==='boshu')bodyHTML=boshuHTML;
+  else if(tab==='koujue')bodyHTML=kjHTML;
+
+  view.innerHTML=`
+    <button class="detail-back" id="back-btn">← 返 回</button>
+    ${svgYao(h.lines)}
+    <div class="hex-name-block">
+      <div class="hex-name-zh">${h.name}</div>
+      <div class="hex-name-no">第${chNum(h.id)}卦 · ${h.alias}</div>
+    </div>
+    <div class="detail-tabs">
+      <div class="detail-tab${tab==='main'?' active':''}" data-t="main">通 行 本</div>
+      <div class="detail-tab${tab==='boshu'?' active':''}" data-t="boshu">帛 书 版</div>
+      <div class="detail-tab${tab==='koujue'?' active':''}" data-t="koujue">心 法</div>
+    </div>
+    ${bodyHTML}
+    <button class="mark-read${isLearned?' done':''}" id="mark-btn" style="margin-top:24px">${isLearned?'已 学 · 取 消':'标 记 已 学'}</button>
+  `;
+  document.getElementById('back-btn').addEventListener('click',()=>{State.detail=null;State.hexDetailTab='main';render()});
   document.getElementById('mark-btn').addEventListener('click',()=>{
     const s=getLearnedHex();
     if(s.has(id))s.delete(id);else s.add(id);
     setLearnedHex(s);
     renderHexDetail(id);
   });
+  view.querySelectorAll('.detail-tab').forEach(t=>t.addEventListener('click',()=>{
+    State.hexDetailTab=t.dataset.t;renderHexDetail(id);
+  }));
+}
+
+/* ========= 五行体质测试 ========= */
+function renderTizhiBlock(){
+  if(!State.tizhiShow){
+    return `<button class="divine-btn" id="tizhi-start-btn">开 始 测 试</button>`;
+  }
+  const ans=State.tizhiAnswers||[];
+  if(ans.length>=TIZHI_Q.length){
+    // 计算结果
+    const counts={};
+    ans.forEach(a=>counts[a]=(counts[a]||0)+1);
+    let max=0,topWx="土";
+    Object.keys(counts).forEach(k=>{if(counts[k]>max){max=counts[k];topWx=k}});
+    const r=TIZHI_RESULT[topWx];
+    const ws=WUXING[topWx];
+    return `<div style="text-align:center;margin:10px 0">
+      <div style="width:64px;height:64px;background:${ws.color};border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:32px;font-weight:500">${topWx}</div>
+      <div style="font-size:18px;font-weight:500;margin-top:12px">${r.title}</div>
+    </div>
+    <div class="duan-card" style="margin-top:14px"><div class="duan-title">养 生 建 议</div><div>${escHTML(r.adv)}</div></div>
+    <div style="font-size:12px;color:var(--ink-3);text-align:center;margin-top:10px">分布：${Object.keys(counts).map(k=>`${k}${counts[k]}`).join(' · ')}</div>
+    <button class="divine-btn secondary" id="tizhi-reset-btn" style="margin-top:14px">重 新 测 试</button>`;
+  }
+  const i=ans.length;
+  const q=TIZHI_Q[i];
+  let html=`<div style="font-size:11px;color:var(--ink-3);letter-spacing:3px;margin-bottom:6px">第 ${chNum(i+1)} 题 / 共 ${chNum(TIZHI_Q.length)} 题</div>
+  <div class="tisi-q">
+    <div class="q-title">${escHTML(q.q)}</div>`;
+  q.opts.forEach((o,j)=>{
+    html+=`<button class="tisi-opt" data-wx="${o.wx}">${escHTML(o.t)}</button>`;
+  });
+  html+=`</div>`;
+  return html;
+}
+
+/* ========= Tab 命理 ========= */
+function renderMingli(){
+  const view=document.getElementById('view');
+  const subs=['十天干','五行旺衰','十神'];
+  let html=`<div class="subtabs">`;
+  subs.forEach((s,i)=>{html+=`<div class="subtab${State.subtab===i?' active':''}" data-i="${i}">${s}</div>`});
+  html+=`</div>`;
+
+  if(State.subtab===0){
+    html+=`<div class="view-title">十 天 干 · 滴 天 髓</div>`;
+    html+=`<div class="tg-grid">`;
+    TIANGAN_SHEN.forEach((t,i)=>{
+      const wx=WUXING[t.wx];
+      html+=`<div class="tg-cell${State.miSelected===i?' active':''}" data-i="${i}" style="${State.miSelected===i?'':'border-color:'+wx.color+'40'}"><div class="tg-cell-name">${t.name}</div><div class="tg-cell-wx">${t.yy}${t.wx}</div></div>`;
+    });
+    html+=`</div>`;
+    const t=TIANGAN_SHEN[State.miSelected||0];
+    const wx=WUXING[t.wx];
+    html+=`<div class="card">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--subtle-2)">
+        <div style="width:54px;height:54px;background:${wx.color};border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;font-weight:500">${t.name}</div>
+        <div>
+          <div style="font-size:18px;font-weight:500">${t.name}（${t.icon}）</div>
+          <div style="font-size:12px;color:var(--ink-3);margin-top:4px">${t.yy}${t.wx} · ${wx.dir}方 · ${wx.season}</div>
+        </div>
+      </div>
+      <div class="kj-card">
+        <div class="kj-text" style="font-size:15px;letter-spacing:2px;line-height:2">${escHTML(t.koujue)}</div>
+        <div class="kj-meta">滴 天 髓 · 原 文</div>
+      </div>
+      <div style="margin-top:14px;font-size:14px;line-height:2;color:var(--ink-2)">${escHTML(t.modern)}</div>
+    </div>
+    <div class="card">
+      <div class="section-label">${t.name} 在 四 季 之 旺 衰</div>
+      <table class="ws-table" style="margin-top:8px">
+        <thead><tr><th>春</th><th>夏</th><th>长夏</th><th>秋</th><th>冬</th></tr></thead>
+        <tbody><tr>
+          ${["春","夏","长夏","秋","冬"].map(s=>{
+            const v=WS_BY_SEASON[t.name][s];
+            const cls={旺:'ws-wang',相:'ws-xiang',休:'ws-xiu',囚:'ws-qiu',死:'ws-si'}[v];
+            return `<td><span class="ws-cell ${cls}" style="display:inline-block;padding:4px 10px;border-radius:2px">${v}</span></td>`;
+          }).join('')}
+        </tr></tbody>
+      </table>
+    </div>`;
+  }else if(State.subtab===1){
+    html+=`<div class="view-title">五 行 旺 衰 全 览</div>`;
+    html+=`<div style="font-size:13px;line-height:1.9;color:var(--ink-3);margin-bottom:12px">十天干在四季中各有旺、相、休、囚、死之态。判断日主强弱，须察月令所司。</div>`;
+    html+=`<table class="ws-table">
+      <thead><tr><th>天干</th><th>春</th><th>夏</th><th>长夏</th><th>秋</th><th>冬</th></tr></thead><tbody>`;
+    TIANGAN_SHEN.forEach(t=>{
+      html+=`<tr><td style="font-weight:500;font-size:14px">${t.name}（${t.wx}）</td>`;
+      ["春","夏","长夏","秋","冬"].forEach(s=>{
+        const v=WS_BY_SEASON[t.name][s];
+        const cls={旺:'ws-wang',相:'ws-xiang',休:'ws-xiu',囚:'ws-qiu',死:'ws-si'}[v];
+        html+=`<td><span class="ws-cell ${cls}" style="display:inline-block;padding:3px 8px;border-radius:2px;font-size:11px">${v}</span></td>`;
+      });
+      html+=`</tr>`;
+    });
+    html+=`</tbody></table>
+    <div class="card" style="margin-top:18px">
+      <div class="section-label">旺 衰 真 机</div>
+      <div class="section-content" style="font-size:14px;line-height:2">
+        《滴天髓》任铁樵注：<br>"能知衰旺之真机，其于三命之奥，思过半矣。"
+        <div class="divider"></div>
+        判别要诀：<br>
+        ① 得时（月令当令）≠绝对旺；失令≠绝对衰<br>
+        ② 看日干通根：地支有禄旺长生墓库则强<br>
+        ③ "天干得一比肩，不如地支得一余气墓库"<br>
+        ④ 用神原则：身旺用泄耗（官杀财伤），身弱用扶帮（印比）
+      </div>
+    </div>`;
+  }else{
+    html+=`<div class="view-title">十 神 含 义</div>`;
+    html+=`<div style="font-size:13px;line-height:1.9;color:var(--ink-3);margin-bottom:14px">十神乃以日干（自我）为基准，与他干之关系而立名。生我者为印（正偏），克我者为官（官杀），我克者为财（正偏），我生者为食伤，同我者为比劫。同性相同（如阳与阳）为偏，异性相合（如阳与阴）为正。</div>`;
+    SHISHEN.forEach(s=>{
+      html+=`<div class="shishen-card">
+        <div class="shishen-name">${s.name}</div>
+        <div class="shishen-rel">${s.rel}</div>
+        <div class="shishen-row"><strong>象征</strong>${escHTML(s.sym)}</div>
+        <div class="shishen-row"><strong>正面</strong>${escHTML(s.pos)}</div>
+        <div class="shishen-row"><strong>偏失</strong>${escHTML(s.neg)}</div>
+      </div>`;
+    });
+  }
+  view.innerHTML=html;
+  view.querySelectorAll('.subtab').forEach(t=>t.addEventListener('click',()=>{State.subtab=parseInt(t.dataset.i);render()}));
+  view.querySelectorAll('.tg-cell').forEach(c=>c.addEventListener('click',()=>{
+    State.miSelected=parseInt(c.dataset.i);render();window.scrollTo(0,0);
+  }));
+}
+
+/* ========= Tab 道藏 ========= */
+function renderDaozang(){
+  const view=document.getElementById('view');
+  const subs=['三洞','精气神','功法','经典','名句'];
+  let html=`<div class="subtabs">`;
+  subs.forEach((s,i)=>{html+=`<div class="subtab${State.subtab===i?' active':''}" data-i="${i}">${s}</div>`});
+  html+=`</div>`;
+
+  if(State.subtab===0){
+    html+=`<div class="view-title">三 洞 四 辅</div>`;
+    html+=`<div class="card"><div class="intro-text">道教将其经书按"三洞四辅"分类，奠定于陆修静（406-477）《三洞经书目录》。三洞为正经主体，四辅为支辅。此分类沿用至明《正统道藏》。</div></div>`;
+    html+=`<div class="card"><div class="section-label">三 洞 ｜ 主 经</div><div class="dt-tree">`;
+    SAN_DONG.forEach(d=>{
+      html+=`<div class="dt-leaf"><strong>${d.name}</strong>（${d.sub}）<br><span style="color:var(--ink-3);font-size:12px">${escHTML(d.desc)}</span><br><span style="color:var(--red);font-size:11px;letter-spacing:2px">代表：${escHTML(d.rep)}</span></div>`;
+    });
+    html+=`</div></div>`;
+    html+=`<div class="card"><div class="section-label">四 辅 ｜ 支 经</div><div class="dt-tree">`;
+    SI_FU.forEach(d=>{
+      html+=`<div class="dt-leaf"><strong>${d.name}</strong><br><span style="color:var(--ink-3);font-size:12px">${escHTML(d.desc)}</span></div>`;
+    });
+    html+=`</div></div>`;
+  }else if(State.subtab===1){
+    html+=`<div class="view-title">精 · 气 · 神</div>`;
+    html+=`<div class="card"><div class="intro-text">"精气神"为内丹三宝。三者之关系：精为基、气为运、神为主。修道之法，无非炼此三者，使其逆化归元。</div></div>`;
+    NEIDAN.trio.forEach((t,i)=>{
+      html+=`<div class="card">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px">
+          <div style="width:36px;height:36px;background:var(--ink);color:var(--bg);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:500">${t.name}</div>
+          <div style="font-size:16px;font-weight:500">${t.name}</div>
+        </div>
+        <div style="font-size:14px;line-height:2;color:var(--ink-2)">${escHTML(t.desc)}</div>
+        <div class="duan-card" style="margin-top:12px"><div class="duan-title">修 法 提 要</div><div>${escHTML(t.exer)}</div></div>
+      </div>`;
+    });
+    html+=`<div class="card"><div class="section-label">炼 化 三 关</div><div class="dt-tree">`;
+    NEIDAN.process.forEach(p=>{
+      html+=`<div class="dt-leaf"><strong>${p.name}</strong>　${escHTML(p.desc)}</div>`;
+    });
+    html+=`</div></div>`;
+    html+=`<div class="card"><div class="section-label">南 北 二 宗</div>`;
+    NEIDAN.schools.forEach(s=>{
+      html+=`<div class="duan-card"><div class="duan-title">${s.name}　${s.founder}</div><div>${escHTML(s.core)}</div></div>`;
+    });
+    html+=`</div>`;
+  }else if(State.subtab===2){
+    html+=`<div class="view-title">修 炼 功 法</div>`;
+    GONGFA.forEach(g=>{
+      html+=`<div class="card">
+        <div style="font-size:18px;font-weight:500;letter-spacing:3px;margin-bottom:8px">${g.name}</div>
+        <div style="font-size:14px;line-height:2;color:var(--ink-2)">${escHTML(g.desc)}</div>
+        <div class="kj-card" style="margin-top:12px"><div class="kj-text" style="font-size:14px;letter-spacing:1px;line-height:1.9">${escHTML(g.dian)}</div></div>
+      </div>`;
+    });
+  }else if(State.subtab===3){
+    html+=`<div class="view-title">道 藏 经 典 导 读</div>`;
+    DAOZANG_CLASSICS.forEach(c=>{
+      html+=`<div class="card">
+        <div style="font-size:18px;font-weight:500;letter-spacing:2px">${c.name}</div>
+        <div style="font-size:11px;color:var(--red);letter-spacing:2px;margin-top:4px">${c.dynasty} · ${escHTML(c.author)}</div>
+        <div style="font-size:14px;line-height:2;color:var(--ink-2);margin-top:12px">${escHTML(c.intro)}</div>
+      </div>`;
+    });
+  }else{
+    html+=`<div class="view-title">丹 经 名 句</div>`;
+    html+=`<div style="font-size:13px;line-height:1.9;color:var(--ink-3);margin-bottom:14px">道家修真之经典语句，集老庄、丹经、心学要义。</div>`;
+    DAN_QUOTES.forEach(q=>{
+      html+=`<div class="dj-quote">
+        <div class="dj-quote-text">${escHTML(q.text)}</div>
+        <div class="dj-quote-source">— ${escHTML(q.src)}</div>
+        <div class="dj-quote-trans">${escHTML(q.trans)}</div>
+      </div>`;
+    });
+  }
+  view.innerHTML=html;
+  view.querySelectorAll('.subtab').forEach(t=>t.addEventListener('click',()=>{State.subtab=parseInt(t.dataset.i);render()}));
 }
 
 /* ========= Tab 4 五行 ========= */
@@ -1762,6 +2720,28 @@ function renderWX(){
       <div class="divider"></div>
       <div class="section-label">相 克</div>
       <div class="section-content">木克土 → 土克水 → 水克火 → 火克金 → 金克木</div>
+    </div>
+    <div class="card">
+      <div class="section-label">五 行 旺 衰</div>
+      <div style="font-size:13px;line-height:1.9;color:var(--ink-3);margin-bottom:10px">五行随四季而盛衰：当令为旺，所生为相，生我为休，克我为囚，我克为死。</div>
+      <table class="ws-table">
+        <thead><tr><th>季节</th><th>旺</th><th>相</th><th>休</th><th>囚</th><th>死</th></tr></thead>
+        <tbody>
+          <tr><td>春（寅卯月）</td><td class="ws-cell ws-wang">木</td><td class="ws-cell ws-xiang">火</td><td class="ws-cell ws-xiu">水</td><td class="ws-cell ws-qiu">金</td><td class="ws-cell ws-si">土</td></tr>
+          <tr><td>夏（巳午月）</td><td class="ws-cell ws-wang">火</td><td class="ws-cell ws-xiang">土</td><td class="ws-cell ws-xiu">木</td><td class="ws-cell ws-qiu">水</td><td class="ws-cell ws-si">金</td></tr>
+          <tr><td>秋（申酉月）</td><td class="ws-cell ws-wang">金</td><td class="ws-cell ws-xiang">水</td><td class="ws-cell ws-xiu">土</td><td class="ws-cell ws-qiu">火</td><td class="ws-cell ws-si">木</td></tr>
+          <tr><td>冬（亥子月）</td><td class="ws-cell ws-wang">水</td><td class="ws-cell ws-xiang">木</td><td class="ws-cell ws-xiu">金</td><td class="ws-cell ws-qiu">土</td><td class="ws-cell ws-si">火</td></tr>
+          <tr><td>长夏（辰戌丑未）</td><td class="ws-cell ws-wang">土</td><td class="ws-cell ws-xiang">金</td><td class="ws-cell ws-xiu">火</td><td class="ws-cell ws-qiu">木</td><td class="ws-cell ws-si">水</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:12px;color:var(--ink-3);margin-top:10px;line-height:1.8">
+        <strong style="color:var(--ink)">旺</strong>：当时得令，最盛 ｜ <strong style="color:var(--ink)">相</strong>：旺者所生，次盛 ｜ <strong style="color:var(--ink)">休</strong>：生旺者，气泄 ｜ <strong style="color:var(--ink)">囚</strong>：克旺者，受抑 ｜ <strong style="color:var(--ink)">死</strong>：被旺所克，最衰
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-label">五 行 体 质 测 试</div>
+      <div style="font-size:13px;line-height:1.9;color:var(--ink-3);margin-bottom:14px">5题快速判断你偏向哪种五行体质，给出针对性养生建议。</div>
+      ${renderTizhiBlock()}
     </div>`;
   }else if(State.subtab===1){
     html+=`<div class="view-title">十 天 干</div>`;
@@ -1782,7 +2762,16 @@ function renderWX(){
   }
 
   view.innerHTML=html;
-  view.querySelectorAll('.subtab').forEach(t=>t.addEventListener('click',()=>{State.subtab=parseInt(t.dataset.i);render()}));
+  view.querySelectorAll('.subtab').forEach(t=>t.addEventListener('click',()=>{State.subtab=parseInt(t.dataset.i);State.tizhiShow=false;State.tizhiAnswers=[];render()}));
+  // 体质测试
+  const ts=document.getElementById('tizhi-start-btn');
+  if(ts)ts.addEventListener('click',()=>{State.tizhiShow=true;State.tizhiAnswers=[];render()});
+  const tr=document.getElementById('tizhi-reset-btn');
+  if(tr)tr.addEventListener('click',()=>{State.tizhiAnswers=[];render()});
+  view.querySelectorAll('.tisi-opt').forEach(o=>o.addEventListener('click',()=>{
+    State.tizhiAnswers.push(o.dataset.wx);
+    render();window.scrollTo(0,document.body.scrollHeight);
+  }));
 }
 
 function wuxingSVG(){
@@ -1832,7 +2821,20 @@ function renderDivine(){
   if(State.subtab===99){
     return renderHistory();
   }
-  let html=`<div class="divine-tabs">`;
+  // 问事类别选择
+  const qcats=[
+    {k:'general',l:'通用'},
+    {k:'career',l:'事业'},
+    {k:'wealth',l:'财运'},
+    {k:'love',l:'感情'},
+    {k:'health',l:'健康'},
+    {k:'travel',l:'出行'}
+  ];
+  let qcatHTML=`<div style="font-size:11px;letter-spacing:4px;color:var(--ink-3);margin-bottom:8px">问 事 类 别</div><div class="qcat-row">`;
+  qcats.forEach(c=>{qcatHTML+=`<button class="qcat-btn${State.questionType===c.k?' active':''}" data-q="${c.k}">${c.l}</button>`});
+  qcatHTML+=`</div>`;
+
+  let html=qcatHTML+`<div class="divine-tabs">`;
   const methods=[{k:'coin',l:'铜钱'},{k:'num',l:'数字'},{k:'time',l:'时间'}];
   methods.forEach(m=>{html+=`<div class="divine-tab${State.divineMethod===m.k?' active':''}" data-m="${m.k}">${m.l}</div>`});
   html+=`</div>`;
@@ -1846,6 +2848,10 @@ function renderDivine(){
   }
   html+=`<button class="divine-btn secondary" id="hist-btn" style="margin-top:32px">查 看 历 史</button>`;
   view.innerHTML=html;
+  view.querySelectorAll('.qcat-btn').forEach(b=>b.addEventListener('click',()=>{
+    State.questionType=b.dataset.q;
+    render();
+  }));
   view.querySelectorAll('.divine-tab').forEach(t=>t.addEventListener('click',()=>{
     State.divineMethod=t.dataset.m;
     State.coins=[];State.coinHexLines=[];
@@ -1963,6 +2969,7 @@ function finalizeCoinResult(){
     changedHexagramId:changed?changed.id:null,
     dynamicYao:dynIdx,
     dynamicAll:dynamic,
+    qtype:State.questionType,
     timestamp:new Date().toISOString()
   };
   State.coinHexLines=[];
@@ -2007,6 +3014,7 @@ function doNumDivine(){
     changedHexagramId:changed?changed.id:null,
     dynamicYao:dyn-1,
     dynamicAll:[dyn-1],
+    qtype:State.questionType,
     timestamp:new Date().toISOString(),
     nums:[n1,n2,n3]
   };
@@ -2040,6 +3048,7 @@ function doTimeDivine(){
     changedHexagramId:changed?changed.id:null,
     dynamicYao:dyn-1,
     dynamicAll:[dyn-1],
+    qtype:State.questionType,
     timestamp:new Date().toISOString(),
     timeData:{y:d.getFullYear(),m,dd,h,sh}
   };
@@ -2056,6 +3065,9 @@ function renderResult(){
   const changed=r.changedHexagramId?HEXAGRAMS.find(x=>x.id===r.changedHexagramId):null;
   const ctx=State.resultContext||'general';
   const interp=h.interp[ctx]||h.interp.general;
+  const qtype=r.qtype||'general';
+  const analysis=analyzeHex(h,r.dynamicAll||[],qtype);
+  const judge=analysis?judgeDivination(analysis,h,changed,qtype):null;
 
   const view=document.getElementById('view');
   let yaoListHTML='';
@@ -2077,6 +3089,57 @@ function renderResult(){
 
   const methodLabel={coin:'铜钱法',num:'数字法',time:'时间法'}[r.method];
 
+  // 构建六爻火珠林表格（自上而下显示，故倒序）
+  let liuyaoTableHTML='';
+  if(analysis){
+    liuyaoTableHTML=`
+    <div style="font-size:11px;color:var(--ink-3);margin-bottom:6px;letter-spacing:2px">日干：${analysis.dayGan}日 · 月建：${analysis.monthZhi}月 · ${YONGSHEN_MAP[qtype].label}占</div>
+    <table class="liuyao-table">
+      <thead><tr><th>位</th><th>六神</th><th>爻象</th><th>纳甲</th><th>五行</th><th>六亲</th><th>旺衰</th><th>世应</th></tr></thead>
+      <tbody>`;
+    for(let i=5;i>=0;i--){
+      const y=analysis.yaos[i];
+      const dynCls=y.isDyn?' class="dyn"':'';
+      const yaoSym=y.yang?(y.isDyn?'━○':'━━━'):(y.isDyn?'━ ━ ✕':'━ ━');
+      const wsCls={旺:'ws-wang',相:'ws-xiang',休:'ws-xiu',囚:'ws-qiu',死:'ws-si'}[y.ws];
+      const sy=y.isShi?'<span class="liuyao-marker">世</span>':y.isYing?'<span class="liuyao-marker ying">应</span>':'';
+      liuyaoTableHTML+=`<tr><td${dynCls}>${y.pos.replace("初","1").replace("二","2").replace("三","3").replace("四","4").replace("五","5").replace("上","6").replace("九","").replace("六","")}</td><td${dynCls}>${y.liushen}</td><td${dynCls} style="font-family:monospace">${yaoSym}</td><td${dynCls}>${y.tg}${y.dz}</td><td${dynCls}>${y.wx}</td><td${dynCls}>${y.liuqin}</td><td><span class="ws-cell ${wsCls}" style="display:inline-block;padding:2px 6px;border-radius:2px">${y.ws}</span></td><td>${sy}</td></tr>`;
+    }
+    liuyaoTableHTML+=`</tbody></table>
+    <div style="font-size:11px;color:var(--ink-3);margin-top:4px;letter-spacing:1px">本卦属${analysis.palace.palace}宫（${analysis.palace.palaceWx}）· ${analysis.palace.positionName} · 世${analysis.palace.shi+1}应${analysis.palace.ying+1}爻</div>
+    `;
+  }
+
+  // 占断解读区
+  let duanHTML='';
+  if(judge){
+    duanHTML=`
+    <div class="section">
+      <div class="section-label">火 珠 林 断</div>
+      <div class="duan-card">
+        <div class="duan-title">用 神 取 法</div>
+        <div>${escHTML(YONGSHEN_MAP[qtype].label)}占以 <strong>${escHTML(YONGSHEN_MAP[qtype].primary)}</strong> 为用神。${escHTML(judge.note)}</div>
+      </div>
+      <div class="duan-card">
+        <div class="duan-title">用 神 状 态</div>
+        <div>${escHTML(judge.yongStatus)}</div>
+      </div>
+      <div class="duan-card">
+        <div class="duan-title">动 爻 含 义</div>
+        <div>${escHTML(judge.dynNote)}</div>
+      </div>
+      <div class="duan-card">
+        <div class="duan-title">世 应 关 系</div>
+        <div>${escHTML(judge.shiYingNote)}</div>
+      </div>
+      ${judge.changeNote?`<div class="duan-card"><div class="duan-title">本 变 之 势</div><div>${escHTML(judge.changeNote)}</div></div>`:''}
+      <div class="duan-card" style="border-left:3px solid var(--red);background:#fff8ee">
+        <div class="duan-title" style="color:var(--red)">综 合 建 议</div>
+        <div>${escHTML(judge.advice)}</div>
+      </div>
+    </div>`;
+  }
+
   view.innerHTML=`
     <button class="detail-back" id="back-btn">← 重 新 起 卦</button>
     <div style="text-align:center;font-size:11px;color:var(--ink-3);letter-spacing:3px;margin-bottom:8px">${methodLabel} · 起 卦 之 象</div>
@@ -2085,6 +3148,14 @@ function renderResult(){
       <div class="hex-name-zh">${h.name}</div>
       <div class="hex-name-no">第${chNum(h.id)}卦 · ${h.alias}</div>
     </div>
+
+    <div class="section">
+      <div class="section-label">六 爻 火 珠 林</div>
+      ${liuyaoTableHTML}
+    </div>
+
+    ${duanHTML}
+
     <div class="section">
       <div class="section-label">卦 辞</div>
       <div class="section-content original">${escHTML(h.gua_ci)}</div>
@@ -2112,7 +3183,7 @@ function renderResult(){
     </div>`:''}
 
     <div class="section">
-      <div class="section-label">解 读</div>
+      <div class="section-label">分 类 解 读</div>
       <div class="result-context-tabs">
         ${ctxs.map(c=>`<div class="context-tab${ctx===c.k?' active':''}" data-c="${c.k}">${c.l}</div>`).join('')}
       </div>
@@ -2120,7 +3191,7 @@ function renderResult(){
     </div>
 
     <div class="section">
-      <div class="section-label">六 爻 全 览</div>
+      <div class="section-label">六 爻 爻 辞</div>
       <div class="yao-list">${yaoListHTML}</div>
     </div>
 
@@ -2210,6 +3281,8 @@ function render(){
   if(State.tab==='book')return renderBook();
   if(State.tab==='yi')return renderYi();
   if(State.tab==='wx')return renderWX();
+  if(State.tab==='mingli')return renderMingli();
+  if(State.tab==='daozang')return renderDaozang();
   if(State.tab==='divine')return renderDivine();
 }
 
@@ -2219,6 +3292,8 @@ const ICONS = {
   book:'<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zm2 14h12"/></svg>',
   yi:'<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="11" x2="9" y2="11"/><line x1="15" y1="11" x2="20" y2="11"/><line x1="4" y1="16" x2="20" y2="16"/></svg>',
   wx:'<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><polygon points="12,3 21,9.5 17.5,20 6.5,20 3,9.5"/></svg>',
+  mingli:'<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>',
+  daozang:'<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 4h14v3H5zm0 6h14v3H5zm0 6h14v3H5z"/><circle cx="9" cy="5.5" r="0.8" fill="currentColor"/><circle cx="9" cy="11.5" r="0.8" fill="currentColor"/><circle cx="9" cy="17.5" r="0.8" fill="currentColor"/></svg>',
   divine:'<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/></svg>'
 };
 
@@ -2237,6 +3312,8 @@ function initNav(){
     {key:"book",label:"经典",icon:ICONS.book},
     {key:"yi",label:"易学",icon:ICONS.yi},
     {key:"wx",label:"五行",icon:ICONS.wx},
+    {key:"mingli",label:"命理",icon:ICONS.mingli},
+    {key:"daozang",label:"道藏",icon:ICONS.daozang},
     {key:"divine",label:"占卦",icon:ICONS.divine}
   ];
   nav.innerHTML=tabs.map(t=>`<button class="nav-item${State.tab===t.key?' active':''}" data-tab="${t.key}">${t.icon}<span class="nav-label">${t.label}</span></button>`).join('');
