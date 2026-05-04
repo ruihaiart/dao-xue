@@ -18,7 +18,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg);color:var(--ink);font-family:"Noto Serif SC",serif;font-weight:400;line-height:1.7;font-size:15px}
-body{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:64px;position:relative}
+body{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:60px;position:relative}
 button{font-family:inherit;background:none;border:none;cursor:pointer;color:inherit}
 input,textarea{font-family:inherit;font-size:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
@@ -125,8 +125,8 @@ a{color:inherit;text-decoration:none}
 /* Wuxing pentagon */
 .wuxing-wrap{position:relative;width:320px;height:320px;margin:20px auto}
 .wuxing-table{width:100%;border-collapse:collapse;margin-top:12px}
-.wuxing-table th,.wuxing-table td{border:1px solid var(--subtle-2);padding:10px 6px;font-size:13px;text-align:center}
-.wuxing-table th{background:var(--subtle-2);font-weight:500;letter-spacing:2px}
+.wuxing-table th,.wuxing-table td{border:1px solid var(--subtle-2);padding:8px 4px;font-size:12px;text-align:center}
+.wuxing-table th{background:var(--subtle-2);font-weight:500;letter-spacing:0}
 
 /* Divination */
 .divine-tabs{display:flex;border:1px solid var(--subtle-2);margin-bottom:24px}
@@ -162,11 +162,11 @@ a{color:inherit;text-decoration:none}
 .context-tab.active::after{content:"";position:absolute;bottom:-1px;left:14px;right:14px;height:2px;background:var(--ink)}
 
 /* Bottom nav */
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;height:64px;background:var(--bg);border-top:1px solid var(--subtle-2);display:flex;z-index:100}
-.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink-3);gap:4px}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:60px;background:var(--bg);border-top:1px solid var(--subtle-2);display:flex;z-index:100}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink-3);gap:2px;min-width:0;padding:0 2px}
 .nav-item.active{color:var(--ink)}
-.nav-icon{width:20px;height:20px;display:block}
-.nav-label{font-size:10px;letter-spacing:0}
+.nav-icon{width:18px;height:18px;display:block;flex-shrink:0}
+.nav-label{font-size:9px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 
 .btn-row{display:flex;gap:8px;margin-top:12px}
 .btn-mini{flex:1;padding:10px;border:1px solid var(--subtle);font-size:12px;letter-spacing:2px;background:var(--bg)}
@@ -190,10 +190,17 @@ a{color:inherit;text-decoration:none}
   .bagua-wrap{width:260px;height:260px}
   .wuxing-wrap{width:280px;height:280px}
 }
+@media(max-width:360px){
+  .nav-label{font-size:8px}
+  .nav-icon{width:16px;height:16px}
+  .bottom-nav{height:56px}
+  body{padding-bottom:56px}
+}
 
 /* 六爻 火珠林 完整展示表格 */
-.liuyao-table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12px}
-.liuyao-table th,.liuyao-table td{border:1px solid var(--subtle-2);padding:6px 4px;text-align:center;letter-spacing:0}
+.liuyao-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px -4px}
+.liuyao-table{min-width:340px;width:100%;border-collapse:collapse;margin:8px 0;font-size:11px}
+.liuyao-table th,.liuyao-table td{border:1px solid var(--subtle-2);padding:5px 3px;text-align:center;letter-spacing:0}
 .liuyao-table th{background:var(--subtle-2);font-weight:500;font-size:11px;color:var(--ink-2)}
 .liuyao-table td.dyn{background:rgba(139,0,0,0.08);color:var(--red);font-weight:500}
 .liuyao-table td.shi{font-weight:600}
@@ -201,8 +208,8 @@ a{color:inherit;text-decoration:none}
 .liuyao-marker{display:inline-block;width:14px;height:14px;line-height:13px;text-align:center;font-size:10px;color:#fff;background:var(--ink);border-radius:2px;margin-left:2px}
 .liuyao-marker.ying{background:var(--ink-3)}
 
-.qcat-row{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
-.qcat-btn{flex:1;min-width:60px;padding:10px 4px;border:1px solid var(--subtle);background:var(--card);font-size:13px;letter-spacing:2px;color:var(--ink-2)}
+.qcat-row{display:flex;gap:5px;margin-bottom:16px;flex-wrap:wrap}
+.qcat-btn{flex:1;min-width:48px;padding:9px 2px;border:1px solid var(--subtle);background:var(--card);font-size:12px;letter-spacing:0;color:var(--ink-2)}
 .qcat-btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
 .duan-card{background:#faf7f0;border:1px solid var(--subtle-2);padding:14px 16px;border-radius:6px;margin:12px 0;font-size:13px;line-height:1.9}
@@ -2753,11 +2760,11 @@ function renderWX(){
     html+=`<div class="card" style="margin-top:24px"><div class="intro-text">天干十个，与地支配合可纪年、月、日、时。十干分阴阳：甲丙戊庚壬为阳，乙丁己辛癸为阴。每两干配一行：甲乙木，丙丁火，戊己土，庚辛金，壬癸水。</div></div>`;
   }else{
     html+=`<div class="view-title">十 二 地 支</div>`;
-    html+=`<table class="wuxing-table"><thead><tr><th>地支</th><th>阴阳</th><th>五行</th><th>生肖</th><th>月份</th><th>时辰</th></tr></thead><tbody>`;
+    html+=`<div class="liuyao-wrap"><table class="wuxing-table"><thead><tr><th>地支</th><th>阴阳</th><th>五行</th><th>生肖</th><th>月份</th><th>时辰</th></tr></thead><tbody>`;
     DIZHI.forEach(d=>{
       html+=`<tr><td style="font-size:16px;font-weight:500">${d.name}</td><td>${d.yy}</td><td>${d.wx}</td><td>${d.zodiac}</td><td>${d.month}</td><td style="font-size:11px">${d.hour}</td></tr>`;
     });
-    html+=`</tbody></table>`;
+    html+=`</tbody></table></div>`;
     html+=`<div class="card" style="margin-top:24px"><div class="intro-text">地支十二，与十二生肖、十二月、十二时辰对应。子为夜半，午为正午。每两小时为一个时辰：子时（23-1）、丑时（1-3）……以此类推。</div></div>`;
   }
 
@@ -3094,8 +3101,8 @@ function renderResult(){
   if(analysis){
     liuyaoTableHTML=`
     <div style="font-size:11px;color:var(--ink-3);margin-bottom:6px;letter-spacing:2px">日干：${analysis.dayGan}日 · 月建：${analysis.monthZhi}月 · ${YONGSHEN_MAP[qtype].label}占</div>
-    <table class="liuyao-table">
-      <thead><tr><th>位</th><th>六神</th><th>爻象</th><th>纳甲</th><th>五行</th><th>六亲</th><th>旺衰</th><th>世应</th></tr></thead>
+    <div class="liuyao-wrap"><table class="liuyao-table">
+      <thead><tr><th>位</th><th>六神</th><th>爻象</th><th>纳甲</th><th>五行</th><th>六亲</th><th>旺衰</th><th>应世</th></tr></thead>
       <tbody>`;
     for(let i=5;i>=0;i--){
       const y=analysis.yaos[i];
@@ -3105,7 +3112,7 @@ function renderResult(){
       const sy=y.isShi?'<span class="liuyao-marker">世</span>':y.isYing?'<span class="liuyao-marker ying">应</span>':'';
       liuyaoTableHTML+=`<tr><td${dynCls}>${y.pos.replace("初","1").replace("二","2").replace("三","3").replace("四","4").replace("五","5").replace("上","6").replace("九","").replace("六","")}</td><td${dynCls}>${y.liushen}</td><td${dynCls} style="font-family:monospace">${yaoSym}</td><td${dynCls}>${y.tg}${y.dz}</td><td${dynCls}>${y.wx}</td><td${dynCls}>${y.liuqin}</td><td><span class="ws-cell ${wsCls}" style="display:inline-block;padding:2px 6px;border-radius:2px">${y.ws}</span></td><td>${sy}</td></tr>`;
     }
-    liuyaoTableHTML+=`</tbody></table>
+    liuyaoTableHTML+=`</tbody></table></div>
     <div style="font-size:11px;color:var(--ink-3);margin-top:4px;letter-spacing:1px">本卦属${analysis.palace.palace}宫（${analysis.palace.palaceWx}）· ${analysis.palace.positionName} · 世${analysis.palace.shi+1}应${analysis.palace.ying+1}爻</div>
     `;
   }
